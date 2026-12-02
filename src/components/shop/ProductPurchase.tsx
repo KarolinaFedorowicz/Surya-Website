@@ -10,6 +10,7 @@ import {
   useTransition,
 } from "react";
 import { useCart } from "@/components/cart/CartProvider";
+import { formatMoney } from "@/lib/money";
 import Divider from "@/components/ui/Divider";
 import { buttonBase, buttonSize, buttonSkin } from "@/components/ui/buttonStyles";
 import RestockNotifyForm from "./RestockNotifyForm";
@@ -48,6 +49,9 @@ export type PurchaseVariant = {
   label: string;
   /** Numeric so the total can be computed rather than string-matched. */
   amount: number;
+  /** Shopify's compare-at price for the shopper's market, in the same
+   * currency as `amount` — set only when it is higher, i.e. a real offer. */
+  compareAtAmount: number | null;
   currencyCode: string;
   available: boolean;
 };
@@ -173,7 +177,11 @@ export default function ProductPurchase({
         <p className="text-eyebrow tracking-eyebrow uppercase">
           <span className="text-gilded-gold">{ordinal}</span>
           <span className="opacity-45"> / </span>
-          {variants.length === 3 ? "Three sizes" : `${variants.length} sizes`}
+          {variants.length === 1
+            ? "One size"
+            : variants.length === 3
+              ? "Three sizes"
+              : `${variants.length} sizes`}
         </p>
         <p className="text-caption tracking-caption opacity-60">
           {index + 1} / {variants.length}
@@ -197,6 +205,15 @@ export default function ProductPurchase({
           </h1>
 
           <p className="font-display text-h3 mt-3">
+            {variant.compareAtAmount !== null && (
+              <>
+                <s className="mr-3 opacity-45">
+                  <span className="sr-only">Was </span>
+                  {format.format(variant.compareAtAmount)}
+                </s>
+                <span className="sr-only">now </span>
+              </>
+            )}
             {format.format(variant.amount)}
             <span className="text-caption ml-2 opacity-55">
               each · {variant.label}
@@ -249,6 +266,21 @@ export default function ProductPurchase({
                   >
                     {v.label}
                   </button>
+                  {/* The offer, under its size so it's visible before that
+                      size is selected. Both prices come from Shopify for the
+                      shopper's market, so they're in that market's currency. */}
+                  {v.compareAtAmount !== null && (
+                    <span className="text-caption tracking-caption whitespace-nowrap">
+                      <s className="text-aubergine-ink/55">
+                        <span className="sr-only">Was </span>
+                        {formatMoney(v.compareAtAmount, v.currencyCode)}
+                      </s>{" "}
+                      <span className="text-gilded-gold">
+                        <span className="sr-only">now </span>
+                        {formatMoney(v.amount, v.currencyCode)}
+                      </span>
+                    </span>
+                  )}
                   {!v.available && (
                     <span className="text-caption tracking-caption text-aubergine-ink/70 uppercase">
                       Sold out

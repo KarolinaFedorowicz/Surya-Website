@@ -52,6 +52,16 @@ const PHOTOGRAPHS = [
   },
 ];
 
+/**
+ * The only sizes shown on the site. Other variants stay in Shopify but are
+ * left off the page entirely — not shown as sold out, not selectable. Add a
+ * Shopify variant title here to bring it back.
+ */
+const SHOWN_SIZES = ["500g"];
+
+const isShown = (title: string) =>
+  SHOWN_SIZES.includes(title.replace(/\s+/g, "").toLowerCase());
+
 /** Writes a server-side warning when live data disagrees with the repo copy. */
 function flagDiscrepancies(live: PurchaseVariant[]) {
   for (const fallback of product.variants) {
@@ -82,10 +92,16 @@ export default async function ShopProduct() {
     new Intl.DisplayNames(["en"], { type: "region" }).of(country) ?? country;
 
   const variants: PurchaseVariant[] = live
-    ? live.variants.map((v) => ({
+    ? live.variants.filter((v) => isShown(v.title)).map((v) => ({
         id: v.id,
         label: v.title,
         amount: Number(v.price),
+        // Only a real reduction counts — a compare-at equal to or below the
+        // price (a leftover from an old sale) shows nothing.
+        compareAtAmount:
+          v.compareAtPrice && Number(v.compareAtPrice) > Number(v.price)
+            ? Number(v.compareAtPrice)
+            : null,
         currencyCode: v.currencyCode,
         available: v.availableForSale,
       }))
@@ -93,6 +109,7 @@ export default async function ShopProduct() {
         id: null,
         label: v.size,
         amount: Number(v.price.replace(/[^0-9.]/g, "")) || 0,
+        compareAtAmount: null,
         currencyCode: "USD",
         available: false,
       }));

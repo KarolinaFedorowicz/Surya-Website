@@ -2,6 +2,9 @@
 
 export const announcement: {
   message: string;
+  /** Optional — makes the whole bar a link. */
+  href?: string;
 } = {
-  message: "Free shipping for orders $100+",
+  message: "Back in stock in North America! Get your package now",
+  href: "/shop",
 };

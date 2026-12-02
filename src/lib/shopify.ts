@@ -38,6 +38,9 @@ export type ProductVariant = {
   availableForSale: boolean;
   price: string;
   currencyCode: string;
+  /** The variant's "Compare-at price" in the admin, in the same market and
+   * currency as `price`. Null when none is set for the shopper's market. */
+  compareAtPrice: string | null;
   image: { url: string; altText: string | null } | null;
 };
 
@@ -151,6 +154,9 @@ const PRODUCT_QUERY = /* GraphQL */ `
             amount
             currencyCode
           }
+          compareAtPrice {
+            amount
+          }
           image {
             url
             altText
@@ -184,6 +190,7 @@ type ProductQueryResult = {
         title: string;
         availableForSale: boolean;
         price: { amount: string; currencyCode: string };
+        compareAtPrice: { amount: string } | null;
         image: { url: string; altText: string | null } | null;
       }[];
     };
@@ -227,6 +234,7 @@ export async function getProduct(
       availableForSale: v.availableForSale,
       price: v.price.amount,
       currencyCode: v.price.currencyCode,
+      compareAtPrice: v.compareAtPrice?.amount ?? null,
       image: v.image,
     })),
     sellingPlans: product.sellingPlanGroups.nodes.flatMap((group) =>
