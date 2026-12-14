@@ -5,7 +5,7 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 
 /**
- * Section 7 — Community Proof. Used on the home page and on /shop.
+ * Section 7 — Community Proof. Used on /shop only.
  *
  * Real customer messages, shown as the screenshots they arrived as. A
  * screenshot reads as more believable than a retyped quote, which is the
