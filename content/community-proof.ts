@@ -32,8 +32,8 @@ export const communityProof: {
   screenshots: [
     {
       src: "/assets/testimonials/01-just-got-my-cacao.jpg",
-      width: 1065,
-      height: 1287,
+      width: 880,
+      height: 1048,
       alt: "Customer message with photos of a Surya pouch and a mug of cacao: \"gm y'all :) just got my cacao and it's so good\"",
     },
     {
