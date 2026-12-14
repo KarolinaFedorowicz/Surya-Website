@@ -28,7 +28,7 @@ export const communityProof: {
   eyebrow: "Community",
   headline: "You're not doing this alone.",
 
-  // Customer WhatsApp messages. Profile photos are pixelated.
+  // Customer WhatsApp messages and a store review. Profile photos are pixelated.
   screenshots: [
     {
       src: "/assets/testimonials/01-just-got-my-cacao.jpg",
@@ -41,6 +41,12 @@ export const communityProof: {
       width: 1109,
       height: 450,
       alt: "Customer message: \"Good morning Karolina. I wanted to thank you again for this delicious ceremonial cacao! I absolutely loved the notes, and I find it so relaxing.\"",
+    },
+    {
+      src: "/assets/testimonials/05-fred-review.jpg",
+      width: 1070,
+      height: 644,
+      alt: "Review from Fred: \"The taste and smoothness is amazing! The best ceremonial cacao I have ever tried and it's not bitter or tart!\" with a photo of the 500g Surya pouch",
     },
     {
       src: "/assets/testimonials/02-afternoon-cup.jpg",
