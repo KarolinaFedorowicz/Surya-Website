@@ -221,13 +221,20 @@ export default function CartDrawer() {
                 Subtotal
               </p>
               <p className="font-display text-h3">
+                {cart.originalSubtotal && (
+                  <s className="mr-3 opacity-50">
+                    {formatMoney(cart.originalSubtotal, cart.currencyCode)}
+                  </s>
+                )}
                 {formatMoney(cart.subtotal, cart.currencyCode)}
               </p>
             </div>
             <p className="text-caption mt-2 opacity-55">
-              Free shipping in the US. Christmas Gift Deal: 2 bags for $120,
-              applied at checkout. Tax and subscription discounts are applied
-              there too.
+              Free shipping in the US.{" "}
+              {cart.originalSubtotal
+                ? "Christmas Gift Deal applied: 2 bags for $120."
+                : "Christmas Gift Deal: add 2 bags and pay $120."}{" "}
+              Tax and subscription discounts are applied at checkout.
             </p>
 
             <a
