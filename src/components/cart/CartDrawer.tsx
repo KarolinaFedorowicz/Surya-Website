@@ -230,11 +230,17 @@ export default function CartDrawer() {
               </p>
             </div>
             <p className="text-caption mt-2 opacity-55">
-              Free shipping in the US.{" "}
-              {cart.originalSubtotal
-                ? "Christmas Gift Deal applied: 2 bags for $116."
-                : "Christmas Gift Deal: add 2 bags and pay $116."}{" "}
-              Tax and subscription discounts are applied at checkout.
+              {(cart.countryCode ?? "US") === "US" ? (
+                <>
+                  Free shipping in the US.{" "}
+                  {cart.originalSubtotal
+                    ? "Christmas Gift Deal applied: 2 bags for $116."
+                    : "Christmas Gift Deal: add 2 bags and pay $116."}{" "}
+                  Tax and subscription discounts are applied at checkout.
+                </>
+              ) : (
+                "Tax and shipping at checkout. Subscription discounts are applied there too."
+              )}
             </p>
 
             <a
