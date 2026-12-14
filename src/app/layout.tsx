@@ -4,6 +4,7 @@ import Header from "@/components/layout/Header";
 import Banner from "@/components/layout/Banner";
 import Footer from "@/components/layout/Footer";
 import CartProvider from "@/components/cart/CartProvider";
+import MetaPixel from "@/components/analytics/MetaPixel";
 import "./globals.css";
 
 // Both faces are self-hosted and subset by next/font, with font-display: swap,
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <Footer />
         </CartProvider>
+        <MetaPixel />
       </body>
     </html>
   );
