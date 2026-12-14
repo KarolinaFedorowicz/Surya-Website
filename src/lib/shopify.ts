@@ -281,7 +281,7 @@ export type Cart = {
   checkoutUrl: string;
   totalQuantity: number;
   /** What the shopper pays for the items, after automatic discounts such as
-   * the Christmas 2-for-$120 deal (sum of each line's discounted total). */
+   * the Christmas 2-for-$116 deal (sum of each line's discounted total). */
   subtotal: string;
   /** The same items at full price, or null when no discount applies. The
    * cart shows it crossed out next to the discounted subtotal. */
@@ -376,7 +376,7 @@ type RawCart = {
 function mapCart(raw: RawCart, warnings: CartWarning[] = []): Cart {
   // Line-level discounts (the automatic Christmas deal) show up as the gap
   // between each line's subtotalAmount (full price) and totalAmount (after
-  // discounts). Sum both so the drawer can show "$136 → $120".
+  // discounts). Sum both so the drawer can show "$136 → $116".
   const lines = raw.lines.nodes;
   const full = lines.reduce((s, l) => s + Number(l.cost.subtotalAmount.amount), 0);
   const paid = lines.reduce((s, l) => s + Number(l.cost.totalAmount.amount), 0);

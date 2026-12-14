@@ -383,8 +383,8 @@ export default function ProductPurchase({
             </p>
             <p className="text-caption mt-1 opacity-75">
               {quantity >= 2
-                ? "Christmas Gift Deal: $8 off each bag, applied at checkout (2 bags for $120)"
-                : "Christmas Gift Deal: 2 bags for $120"}
+                ? "Christmas Gift Deal: $10 off each bag, applied at checkout (2 bags for $116)"
+                : "Christmas Gift Deal: 2 bags for $116"}
             </p>
           </div>
 

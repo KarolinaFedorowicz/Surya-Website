@@ -5,6 +5,6 @@ export const announcement: {
   /** Optional — makes the whole bar a link. */
   href?: string;
 } = {
-  message: "Christmas Gift Deal: 2 bags for $120 with free shipping in US",
+  message: "Christmas Gift Deal: 2 bags for $116 with free shipping in US",
   href: "/shop",
 };
