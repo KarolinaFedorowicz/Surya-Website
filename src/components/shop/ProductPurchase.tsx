@@ -379,7 +379,12 @@ export default function ProductPurchase({
               </p>
             </div>
             <p className="text-caption mt-2 opacity-55">
-              {quantity} × {variant.label} · tax and shipping at checkout
+              {quantity} × {variant.label} · free US shipping · tax at checkout
+            </p>
+            <p className="text-caption mt-1 opacity-75">
+              {quantity >= 2
+                ? "Christmas Gift Deal: $8 off each bag, applied at checkout (2 bags for $120)"
+                : "Christmas Gift Deal: 2 bags for $120"}
             </p>
           </div>
 

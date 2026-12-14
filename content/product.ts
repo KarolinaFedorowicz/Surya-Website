@@ -17,7 +17,7 @@ export const product: {
   // page summary panel shows. Keep them in step with Shopify by hand.
   // Only 500g is sold on the site. The other Shopify variants (150g, 300g,
   // 1 kg) are hidden — see SHOWN_SIZES in ShopProduct.tsx.
-  variants: [{ size: "500g", price: "$60" }],
+  variants: [{ size: "500g", price: "$68" }],
 
   shippingTimeline: "Ships in 5–7 days",
 };
