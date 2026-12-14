@@ -225,7 +225,8 @@ export default function CartDrawer() {
               </p>
             </div>
             <p className="text-caption mt-2 opacity-55">
-              Tax and shipping at checkout. Subscription discounts are applied
+              Free shipping in the US. Christmas Gift Deal: 2 bags for $120,
+              applied at checkout. Tax and subscription discounts are applied
               there too.
             </p>
 
