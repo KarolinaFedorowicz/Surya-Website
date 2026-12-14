@@ -11,6 +11,7 @@ import {
 } from "react";
 import { useCart } from "@/components/cart/CartProvider";
 import { formatMoney } from "@/lib/money";
+import { trackPixel, variantNumericId } from "@/lib/meta-pixel";
 import Divider from "@/components/ui/Divider";
 import { buttonBase, buttonSize, buttonSkin } from "@/components/ui/buttonStyles";
 import RestockNotifyForm from "./RestockNotifyForm";
@@ -145,6 +146,22 @@ export default function ProductPurchase({
     [variant?.currencyCode],
   );
 
+  // Meta pixel: one ViewContent per size shown, so ads can retarget people
+  // who looked at the product but didn't add it.
+  const viewedId = variant?.id;
+  const viewedAmount = variant?.amount;
+  const viewedCurrency = variant?.currencyCode;
+  useEffect(() => {
+    if (!viewedId) return;
+    trackPixel("ViewContent", {
+      content_ids: [variantNumericId(viewedId)],
+      content_type: "product",
+      content_name: productName,
+      value: viewedAmount,
+      currency: viewedCurrency,
+    });
+  }, [viewedId, viewedAmount, viewedCurrency, productName]);
+
   if (!variant) return null;
 
   const subtotal = variant.amount * quantity;
@@ -161,6 +178,15 @@ export default function ProductPurchase({
         setError(result.error);
         return;
       }
+
+      trackPixel("AddToCart", {
+        content_ids: [variantNumericId(variant.id!)],
+        content_type: "product",
+        content_name: productName,
+        contents: [{ id: variantNumericId(variant.id!), quantity }],
+        value: variant.amount * quantity,
+        currency: variant.currencyCode,
+      });
 
       // No drawer here: CartProvider's addItem already queues the
       // subscribe-upsell modal for the line just added, and opening the

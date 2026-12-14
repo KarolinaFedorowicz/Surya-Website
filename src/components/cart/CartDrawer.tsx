@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useCart } from "./CartProvider";
 import { formatMoney } from "@/lib/money";
 import { buttonBase, buttonSize, buttonSkin } from "@/components/ui/buttonStyles";
+import { trackPixel, variantNumericId } from "@/lib/meta-pixel";
 
 /**
  * Slides in from the right over a dark scrim, same dur-hover/ease-exhale as
@@ -230,6 +231,19 @@ export default function CartDrawer() {
 
             <a
               href={cart.checkoutUrl}
+              onClick={() =>
+                trackPixel("InitiateCheckout", {
+                  content_ids: cart.lines.map((l) => variantNumericId(l.merchandiseId)),
+                  content_type: "product",
+                  contents: cart.lines.map((l) => ({
+                    id: variantNumericId(l.merchandiseId),
+                    quantity: l.quantity,
+                  })),
+                  num_items: cart.totalQuantity,
+                  value: Number(cart.subtotal),
+                  currency: cart.currencyCode,
+                })
+              }
               className={`${buttonBase} ${buttonSize.default} ${buttonSkin("primary", false)} mt-5 w-full`}
             >
               Checkout
