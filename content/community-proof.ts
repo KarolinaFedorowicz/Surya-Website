@@ -28,8 +28,33 @@ export const communityProof: {
   eyebrow: "Community",
   headline: "You're not doing this alone.",
 
-  // PLACEHOLDER: add Karolina's customer screenshots here.
-  screenshots: [],
+  // Customer WhatsApp messages. Profile photos are pixelated.
+  screenshots: [
+    {
+      src: "/assets/testimonials/01-just-got-my-cacao.jpg",
+      width: 1065,
+      height: 1287,
+      alt: "Customer message with photos of a Surya pouch and a mug of cacao: \"gm y'all :) just got my cacao and it's so good\"",
+    },
+    {
+      src: "/assets/testimonials/04-so-relaxing.jpg",
+      width: 1109,
+      height: 450,
+      alt: "Customer message: \"Good morning Karolina. I wanted to thank you again for this delicious ceremonial cacao! I absolutely loved the notes, and I find it so relaxing.\"",
+    },
+    {
+      src: "/assets/testimonials/02-afternoon-cup.jpg",
+      width: 1093,
+      height: 1383,
+      alt: "Customer photo of two mugs of cacao clinking on a balcony: \"Our afternoon cup\"",
+    },
+    {
+      src: "/assets/testimonials/03-cups-at-home.jpg",
+      width: 1100,
+      height: 1163,
+      alt: "Customer photos of two cups of Surya cacao on a wooden dining table",
+    },
+  ],
 
   testimonials: [],
 };
