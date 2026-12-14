@@ -152,6 +152,7 @@ export default async function ShopProduct() {
         images={PHOTOGRAPHS}
         purchasable={Boolean(live)}
         shopperCountryName={countryName}
+        usOffer={country === "US"}
       />
 
       {!live && (

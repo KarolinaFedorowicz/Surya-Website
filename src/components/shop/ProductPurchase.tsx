@@ -68,6 +68,7 @@ export default function ProductPurchase({
   images,
   purchasable,
   shopperCountryName,
+  usOffer = false,
 }: {
   productName: string;
   variants: PurchaseVariant[];
@@ -78,6 +79,8 @@ export default function ProductPurchase({
   purchasable: boolean;
   /** Prefills the restock form's "Country / city" field. */
   shopperCountryName: string;
+  /** US shoppers get free shipping and the Christmas deal; others don't. */
+  usOffer?: boolean;
 }) {
   const [index, setIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
@@ -379,13 +382,18 @@ export default function ProductPurchase({
               </p>
             </div>
             <p className="text-caption mt-2 opacity-55">
-              {quantity} × {variant.label} · free US shipping · tax at checkout
+              {quantity} × {variant.label} ·{" "}
+              {usOffer
+                ? "free US shipping · tax at checkout"
+                : "tax and shipping at checkout"}
             </p>
-            <p className="text-caption mt-1 opacity-75">
-              {quantity >= 2
-                ? "Christmas Gift Deal: $10 off each bag, applied at checkout (2 bags for $116)"
-                : "Christmas Gift Deal: 2 bags for $116"}
-            </p>
+            {usOffer && (
+              <p className="text-caption mt-1 opacity-75">
+                {quantity >= 2
+                  ? "Christmas Gift Deal: $10 off each bag, applied at checkout (2 bags for $116)"
+                  : "Christmas Gift Deal: 2 bags for $116"}
+              </p>
+            )}
           </div>
 
           <div className="mt-8">
