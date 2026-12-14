@@ -21,6 +21,8 @@ type Fbq = (...args: unknown[]) => void;
 declare global {
   interface Window {
     fbq?: Fbq;
+    /** Events tracked before Meta's snippet ran; MetaPixel flushes them. */
+    __suryaPixelQueue?: unknown[][];
   }
 }
 
@@ -40,9 +42,16 @@ export function variantNumericId(gid: string): string {
 /** Fires a standard event. A no-op on the server, when the pixel is off, or
  * when an ad blocker kept fbq from loading. Never throws. */
 export function trackPixel(event: PixelEvent, params?: Record<string, unknown>) {
-  if (typeof window === "undefined" || !metaPixelEnabled || !window.fbq) return;
+  if (typeof window === "undefined" || !metaPixelEnabled) return;
+  const args = ["track", event, params ?? {}];
+  // Effects on the first page (e.g. ViewContent on /shop) run before the
+  // afterInteractive snippet defines fbq. Hold them until it does.
+  if (!window.fbq) {
+    (window.__suryaPixelQueue ??= []).push(args);
+    return;
+  }
   try {
-    window.fbq("track", event, params ?? {});
+    window.fbq(...args);
   } catch {
     // Tracking must never break the shop.
   }
