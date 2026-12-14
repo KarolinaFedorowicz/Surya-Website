@@ -31,24 +31,36 @@ import { getShopperCountry } from "@/lib/shopper-country";
  */
 
 /**
- * The gallery, in scroll order. Both frames are the pouch in a wildflower
- * meadow at golden hour and both are near-3:4 natively, so they sit in one
- * plate without either being cropped into.
+ * The gallery, in scroll order: the pouch front first (it is the product),
+ * then its back, then three ritual shots. All are near-3:4, the plate's own
+ * aspect, so none is cropped hard.
  *
- * The studio packshot (Ceremonial_Cacao_Package.png) is no longer used here.
- * It is still in public/assets/photos if you want it back in the run.
+ * The old meadow frames (cacao-shop1.jpg, cacao-shop2.png) and the studio
+ * packshot are still in public/assets/photos if you want them back.
  *
- * NOTE: both bags read "300g". They show on the 150g and 500g variants too,
- * which is fine for a brand shot and wrong for a size guide.
+ * NOTE: the front of the purple pouch reads "300 g" while the product sold is
+ * 500g.
  */
 const PHOTOGRAPHS = [
   {
-    src: "/assets/photos/cacao-shop1.jpg",
-    alt: "The kraft Surya Ceremonial Cacao pouch standing in a wildflower meadow at golden hour",
+    src: "/assets/photos/shop/01-pouch-front.jpg",
+    alt: "The aubergine Surya Ceremonial Cacao pouch standing in a wildflower meadow at golden hour",
   },
   {
-    src: "/assets/photos/cacao-shop2.png",
-    alt: "The aubergine Surya Ceremonial Cacao pouch in the same meadow, cacao paste visible through the window",
+    src: "/assets/photos/shop/02-pouch-back.jpg",
+    alt: "The back of the Surya pouch: four preparation steps and the nutrition facts",
+  },
+  {
+    src: "/assets/photos/shop/03-pour.jpg",
+    alt: "Thick cacao being poured into a cup among wildflowers",
+  },
+  {
+    src: "/assets/photos/shop/04-drinking.jpg",
+    alt: "A woman in a white dress sipping cacao from a small dark cup",
+  },
+  {
+    src: "/assets/photos/shop/05-cacao-and-cup.jpg",
+    alt: "Broken pieces of cacao paste beside a cup of cacao on a table by the sea",
   },
 ];
 
