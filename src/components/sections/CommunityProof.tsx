@@ -1,26 +1,31 @@
+import Image from "next/image";
 import { communityProof } from "@content/community-proof";
 import Section from "@/components/layout/Section";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 
 /**
- * Section 7 — Community Proof.
+ * Section 7 — Community Proof. Used on /shop only.
  *
- * MISSING CONTENT: communityProof.testimonials is empty. There are no real
- * testimonials, DMs or reviews yet, and none are invented here.
+ * Real customer messages, shown as the screenshots they arrived as. A
+ * screenshot reads as more believable than a retyped quote, which is the
+ * point of the section. They sit in a masonry column layout because phone
+ * screenshots come in every height; each one carries the gold hairline so it
+ * reads as a framed plate on Sand Paper, the same as the photographs elsewhere.
  *
- * The section renders nothing at all in that state rather than shipping a
- * headline with a void under it. It appears the moment real quotes exist. If
- * none ever do, this section needs a different treatment — the three-family
- * story or the ritual itself — which is a content decision, not a build one.
+ * Typed quotes (communityProof.testimonials) still render below, if any exist.
+ *
+ * The section renders nothing at all while both lists are empty, rather than
+ * shipping a headline with a void under it.
  */
 export default function CommunityProof() {
-  if (communityProof.testimonials.length === 0) return null;
+  const { screenshots, testimonials } = communityProof;
+  if (screenshots.length === 0 && testimonials.length === 0) return null;
 
   return (
-    <Section>
+    <Section id="reviews">
       <Reveal index={0}>
-        <Eyebrow>Community</Eyebrow>
+        <Eyebrow>{communityProof.eyebrow}</Eyebrow>
       </Reveal>
 
       <Reveal index={1}>
@@ -29,18 +34,44 @@ export default function CommunityProof() {
         </h2>
       </Reveal>
 
-      <ul className="mt-[var(--space-block)] grid gap-8 md:grid-cols-2">
-        {communityProof.testimonials.map((t, i) => (
-          <Reveal as="li" key={i} index={i + 2}>
-            <blockquote className="bg-warm-ivory border-gilded-gold border p-7">
-              <p className="text-body leading-body">{t.quote}</p>
-              <footer className="text-caption tracking-caption mt-4 uppercase opacity-70">
-                {t.attribution}
-              </footer>
-            </blockquote>
-          </Reveal>
-        ))}
-      </ul>
+      {screenshots.length > 0 && (
+        <ul className="mt-[var(--space-block)] columns-1 gap-6 sm:columns-2 lg:columns-3">
+          {screenshots.map((s, i) => (
+            <Reveal
+              as="li"
+              key={s.src}
+              index={Math.min(i, 5) + 2}
+              className="mb-6 break-inside-avoid"
+            >
+              <figure className="border-gilded-gold/45 bg-warm-ivory overflow-hidden rounded-xl border">
+                <Image
+                  src={s.src}
+                  alt={s.alt}
+                  width={s.width}
+                  height={s.height}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="h-auto w-full"
+                />
+              </figure>
+            </Reveal>
+          ))}
+        </ul>
+      )}
+
+      {testimonials.length > 0 && (
+        <ul className="mt-[var(--space-block)] grid gap-8 md:grid-cols-2">
+          {testimonials.map((t, i) => (
+            <Reveal as="li" key={i} index={i + 2}>
+              <blockquote className="bg-warm-ivory border-gilded-gold border p-7">
+                <p className="text-body leading-body">{t.quote}</p>
+                <footer className="text-caption tracking-caption mt-4 uppercase opacity-70">
+                  {t.attribution}
+                </footer>
+              </blockquote>
+            </Reveal>
+          ))}
+        </ul>
+      )}
     </Section>
   );
 }

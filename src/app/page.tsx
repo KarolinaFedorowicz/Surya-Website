@@ -11,9 +11,8 @@ import Product from "@/components/sections/Product";
 import JoinTheTribe from "@/components/sections/JoinTheTribe";
 import StockPopup from "@/components/marketing/StockPopup";
 
-// Community Proof (section 7) is intentionally not on the page yet — there are
-// no real testimonials. The component and its content file stay in place for
-// when there are. See CONTENT_QUESTIONS.md #8.
+// Community Proof (customer screenshots) lives on /shop only, by Karolina's
+// choice. It is not on the home page.
 
 export default function HomePage() {
   return (

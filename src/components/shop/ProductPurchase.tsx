@@ -13,7 +13,11 @@ import { useCart } from "@/components/cart/CartProvider";
 import { formatMoney } from "@/lib/money";
 import { trackPixel, variantNumericId } from "@/lib/meta-pixel";
 import Divider from "@/components/ui/Divider";
-import { buttonBase, buttonSize, buttonSkin } from "@/components/ui/buttonStyles";
+import {
+  buttonBase,
+  buttonSize,
+  buttonSkin,
+} from "@/components/ui/buttonStyles";
 import RestockNotifyForm from "./RestockNotifyForm";
 
 /**
@@ -95,6 +99,7 @@ export default function ProductPurchase({
      pressing an arrow key, and dragging the bar all end up in the same place. */
   const scroller = useRef<HTMLDivElement>(null);
   const [bar, setBar] = useState({ width: 100, left: 0 });
+  const [edges, setEdges] = useState({ atStart: true, atEnd: true });
 
   const syncBar = useCallback(() => {
     const el = scroller.current;
@@ -103,6 +108,11 @@ export default function ProductPurchase({
     const visible = Math.min(1, el.clientWidth / el.scrollWidth);
     const scrollable = el.scrollWidth - el.clientWidth;
     const progress = scrollable > 0 ? el.scrollLeft / scrollable : 0;
+
+    setEdges({
+      atStart: el.scrollLeft <= 2,
+      atEnd: el.scrollLeft >= scrollable - 2,
+    });
 
     setBar({
       width: visible * 100,
@@ -123,6 +133,14 @@ export default function ProductPurchase({
     observer.observe(el);
     return () => observer.disconnect();
   }, [syncBar]);
+
+  /** Steps the gallery one photograph left (-1) or right (1). */
+  function step(dir: 1 | -1) {
+    const el = scroller.current;
+    if (!el) return;
+    // One plate plus the gap-4 (16px) between plates.
+    el.scrollBy({ left: dir * (el.clientWidth + 16), behavior: "smooth" });
+  }
 
   /** Maps a pointer x within the track onto a scroll position. */
   function seek(clientX: number, track: HTMLElement) {
@@ -282,7 +300,10 @@ export default function ProductPurchase({
                 somewhere to sit without competing with the button label. */}
             <div className="flex flex-wrap gap-3">
               {variants.map((v, i) => (
-                <div key={v.label} className="flex flex-col items-center gap-1.5">
+                <div
+                  key={v.label}
+                  className="flex flex-col items-center gap-1.5"
+                >
                   <button
                     type="button"
                     onClick={() => setIndex(i)}
@@ -351,14 +372,18 @@ export default function ProductPurchase({
                 onChange={(e) => {
                   const next = Number(e.target.value);
                   if (!Number.isFinite(next)) return;
-                  setQuantity(Math.min(Math.max(Math.trunc(next), 1), MAX_QUANTITY));
+                  setQuantity(
+                    Math.min(Math.max(Math.trunc(next), 1), MAX_QUANTITY),
+                  );
                 }}
                 className="border-gilded-gold text-body w-16 border-x bg-transparent py-3 text-center [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               />
 
               <button
                 type="button"
-                onClick={() => setQuantity((q) => Math.min(MAX_QUANTITY, q + 1))}
+                onClick={() =>
+                  setQuantity((q) => Math.min(MAX_QUANTITY, q + 1))
+                }
                 disabled={quantity >= MAX_QUANTITY}
                 aria-label="Increase quantity"
                 className="hover:bg-warm-ivory w-12 text-lg leading-none transition-colors disabled:cursor-not-allowed disabled:opacity-35"
@@ -374,10 +399,7 @@ export default function ProductPurchase({
               <p className="text-caption tracking-caption uppercase opacity-60">
                 Subtotal
               </p>
-              <p
-                aria-live="polite"
-                className="font-display text-h3"
-              >
+              <p aria-live="polite" className="font-display text-h3">
                 {format.format(subtotal)}
               </p>
             </div>
@@ -503,6 +525,54 @@ export default function ProductPurchase({
                 </figure>
               ))}
             </div>
+
+            {/* Arrows. Small white chevrons on a soft dark disc so they read
+                on any photograph. The right one hides on the last photo, the
+                left one only appears once you've moved off the first. */}
+            {!edges.atStart && (
+              <button
+                type="button"
+                onClick={() => step(-1)}
+                aria-label="Previous photo"
+                className="absolute left-2 top-[calc(50%-0.625rem)] z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/30 text-white backdrop-blur-sm transition hover:bg-black/45"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.25"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+            )}
+            {!edges.atEnd && (
+              <button
+                type="button"
+                onClick={() => step(1)}
+                aria-label="Next photo"
+                className="absolute right-2 top-[calc(50%-0.625rem)] z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/30 text-white backdrop-blur-sm transition hover:bg-black/45"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.25"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+            )}
 
             {/* The bar. Click anywhere on the track to jump, or drag the thumb.
                 setPointerCapture keeps the drag alive when the cursor leaves
