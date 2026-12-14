@@ -11,14 +11,19 @@
 // RitualSteps is reused from the home page rather than rewritten. A reader who
 // arrives here from an ad has not seen it, and "what do I actually do with a
 // bag of this" is a purchase question as much as a ritual one.
+//
+// CommunityProof sits directly under the product: someone arriving from an ad
+// sees what real customers said before they scroll past the buy button.
 
 import ShopProduct from "@/components/sections/ShopProduct";
+import CommunityProof from "@/components/sections/CommunityProof";
 import RitualSteps from "@/components/sections/RitualSteps";
 
 export default function ShopPage() {
   return (
     <>
       <ShopProduct />
+      <CommunityProof />
       <RitualSteps />
     </>
   );
