@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { announcement } from "@content/announcement";
+import { getShopperCountry } from "@/lib/shopper-country";
 
 /**
  * The announcement bar. Fixed directly below the header, on every page,
@@ -11,7 +12,13 @@ import { announcement } from "@content/announcement";
  * than a display size — this is persistent chrome, not a headline, and the
  * type scale's own rule reserves the display face for "large and rare."
  */
-export default function Banner() {
+export default async function Banner() {
+  // The Christmas deal and free shipping are US-only (Shopify discount is
+  // limited to the US market), so other countries get a neutral message.
+  const isUS = (await getShopperCountry()) === "US";
+  const message = isUS
+    ? announcement.message
+    : announcement.otherCountriesMessage;
   return (
     <div
       className="bg-gilded-gold text-aubergine-ink fixed inset-x-0 z-40 flex items-center justify-center px-[var(--gutter)]"
@@ -23,10 +30,10 @@ export default function Banner() {
             href={announcement.href}
             className="underline-offset-4 hover:underline"
           >
-            {announcement.message}
+            {message}
           </Link>
         ) : (
-          announcement.message
+          message
         )}
       </p>
     </div>
