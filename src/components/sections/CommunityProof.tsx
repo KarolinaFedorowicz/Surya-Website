@@ -35,7 +35,7 @@ export default function CommunityProof() {
       </Reveal>
 
       {screenshots.length > 0 && (
-        <ul className="mt-[var(--space-block)] mx-auto max-w-[60rem] columns-1 gap-6 sm:columns-2">
+        <ul className="mt-[var(--space-block)] columns-1 gap-6 sm:columns-2 lg:columns-3">
           {screenshots.map((s, i) => (
             <Reveal
               as="li"
@@ -49,7 +49,7 @@ export default function CommunityProof() {
                   alt={s.alt}
                   width={s.width}
                   height={s.height}
-                  sizes="(max-width: 640px) 100vw, 30rem"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="h-auto w-full"
                 />
               </figure>
