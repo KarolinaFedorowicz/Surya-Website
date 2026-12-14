@@ -37,9 +37,6 @@ import { getShopperCountry } from "@/lib/shopper-country";
  *
  * The old meadow frames (cacao-shop1.jpg, cacao-shop2.png) and the studio
  * packshot are still in public/assets/photos if you want them back.
- *
- * NOTE: the front of the purple pouch reads "300 g" while the product sold is
- * 500g.
  */
 const PHOTOGRAPHS = [
   {
