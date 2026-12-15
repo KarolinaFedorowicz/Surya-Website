@@ -13,6 +13,8 @@ import { useCart } from "@/components/cart/CartProvider";
 import { formatMoney } from "@/lib/money";
 import { trackPixel, variantNumericId } from "@/lib/meta-pixel";
 import Divider from "@/components/ui/Divider";
+import Stars from "@/components/ui/Stars";
+import { trustLine } from "@content/reviews";
 import {
   buttonBase,
   buttonSize,
@@ -73,6 +75,7 @@ export default function ProductPurchase({
   purchasable,
   shopperCountryName,
   usOffer = false,
+  rating = null,
 }: {
   productName: string;
   variants: PurchaseVariant[];
@@ -85,6 +88,8 @@ export default function ProductPurchase({
   shopperCountryName: string;
   /** US shoppers get free shipping and the Christmas deal; others don't. */
   usOffer?: boolean;
+  /** Judge.me average and review count; null hides the stars line. */
+  rating?: { average: number; count: number } | null;
 }) {
   const [index, setIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
@@ -250,6 +255,19 @@ export default function ProductPurchase({
             {productName}
             <span className="text-gilded-gold">.</span>
           </h1>
+
+          {rating && (
+            <a
+              href="#customer-reviews"
+              className="text-caption mt-3 inline-flex items-center gap-2 hover:underline"
+            >
+              <Stars rating={rating.average} />
+              <span>
+                {rating.average.toFixed(1)} · {rating.count}{" "}
+                {rating.count === 1 ? "review" : "reviews"}
+              </span>
+            </a>
+          )}
 
           <p className="font-display text-h3 mt-3">
             {variant.compareAtAmount !== null && (
@@ -442,6 +460,21 @@ export default function ProductPurchase({
                 Checkout not connected
               </button>
             )}
+
+            {/* Trust line: the reassurance a buyer looks for right before
+                paying. Free shipping only for US shoppers (see usOffer). */}
+            <ul className="text-caption mt-4 flex max-w-[26rem] flex-wrap gap-x-4 gap-y-1 opacity-75">
+              {[...(usOffer ? trustLine.us : []), ...trustLine.everywhere].map(
+                (item) => (
+                  <li key={item} className="flex items-center gap-1.5">
+                    <span aria-hidden="true" className="text-gilded-gold">
+                      ✓
+                    </span>
+                    {item}
+                  </li>
+                ),
+              )}
+            </ul>
 
             {error && (
               <p role="alert" className="text-caption text-aubergine-ink mt-4">
