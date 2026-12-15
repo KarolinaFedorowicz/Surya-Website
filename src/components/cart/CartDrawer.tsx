@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useCart } from "./CartProvider";
 import { formatMoney } from "@/lib/money";
 import { christmasDealActive } from "@content/announcement";
+import { cartReviews } from "@content/cart-reviews";
 import { buttonBase, buttonSize, buttonSkin } from "@/components/ui/buttonStyles";
 import { trackPixel, variantNumericId } from "@/lib/meta-pixel";
 
@@ -212,6 +213,45 @@ export default function CartDrawer() {
                 </li>
               ))}
             </ul>
+          )}
+
+          {/* Customer reviews, the last proof a buyer sees before Shopify's
+              checkout. Anonymised (no names, no dates) by Karolina's choice;
+              copy in content/cart-reviews.ts. Only with something in the
+              cart, so an empty drawer stays empty. */}
+          {!isEmpty && cartReviews.items.length > 0 && (
+            <section aria-label={cartReviews.heading} className="mt-8">
+              <p className="text-caption tracking-caption mb-3 uppercase opacity-60">
+                {cartReviews.heading}
+              </p>
+              <ul className="space-y-4">
+                {cartReviews.items.map((r) => (
+                  <li
+                    key={r.photo}
+                    className="bg-warm-ivory border-gilded-gold/45 flex gap-3 rounded-lg border p-3"
+                  >
+                    <Image
+                      src={r.photo}
+                      alt={r.photoAlt}
+                      width={72}
+                      height={72}
+                      className="h-[72px] w-[72px] shrink-0 rounded-md object-cover"
+                    />
+                    <div>
+                      <p
+                        aria-label="5 out of 5 stars"
+                        className="text-gilded-gold text-sm leading-none tracking-[0.1em]"
+                      >
+                        ★★★★★
+                      </p>
+                      <p className="text-caption mt-1.5 leading-snug">
+                        &ldquo;{r.quote}&rdquo;
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
           )}
         </div>
 
