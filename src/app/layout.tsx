@@ -5,6 +5,7 @@ import Banner from "@/components/layout/Banner";
 import Footer from "@/components/layout/Footer";
 import CartProvider from "@/components/cart/CartProvider";
 import MetaPixel from "@/components/analytics/MetaPixel";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Both faces are self-hosted and subset by next/font, with font-display: swap,
@@ -24,10 +25,31 @@ const marcellus = Marcellus({
   display: "swap",
 });
 
+// Defaults for every page. A page sets its own `title` (filled into the
+// template) and `alternates.canonical`. The canonical matters here: proxy.ts
+// accepts ?country=XX on any URL, and without a canonical Google can treat
+// each of those as a separate, duplicate page.
 export const metadata: Metadata = {
-  title: "Surya Cacao",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Surya Cacao | Ceremonial Cacao from the Dominican Republic",
+    template: "%s | Surya Cacao",
+  },
   description:
-    "Ceremonial cacao made for the first hour of your day. Your morning cup is your ceremony.",
+    "Pure ceremonial cacao from one partner family farm in the Dominican Republic. Made for the first hour of your day. Your morning cup is your ceremony.",
+  applicationName: SITE_NAME,
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_US",
+    images: [
+      {
+        url: "/assets/photos/shop/01-pouch-front.jpg",
+        alt: "Surya Ceremonial Cacao 500g pouch",
+      },
+    ],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

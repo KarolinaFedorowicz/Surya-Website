@@ -14,7 +14,7 @@ import Container from "@/components/layout/Container";
  * Delete the route before launch if you'd rather it not exist at all.
  */
 
-export const metadata = { title: "Styleguide — Surya Cacao" };
+export const metadata = { title: "Styleguide", robots: { index: false } };
 
 function Row({
   label,

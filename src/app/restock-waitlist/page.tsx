@@ -7,7 +7,7 @@
 import RestockWaitlist from "@/components/sections/RestockWaitlist";
 
 export const metadata = {
-  title: "Restock Waitlist — Surya Cacao",
+  title: "Restock Waitlist",
   robots: { index: false, follow: false },
 };
 

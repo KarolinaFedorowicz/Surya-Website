@@ -4,6 +4,13 @@
 
 import RetreatsIntro from "@/components/sections/RetreatsIntro";
 
+export const metadata = {
+  title: "Cacao Retreats",
+  description:
+    "Enquire about Surya cacao retreats and upcoming dates.",
+  alternates: { canonical: "/retreats" },
+};
+
 export default function RetreatsPage() {
   return <RetreatsIntro />;
 }
