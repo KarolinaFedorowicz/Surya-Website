@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { announcement } from "@content/announcement";
+import { announcement, christmasDealActive } from "@content/announcement";
 import { getShopperCountry } from "@/lib/shopper-country";
 
 /**
@@ -15,10 +15,13 @@ import { getShopperCountry } from "@/lib/shopper-country";
 export default async function Banner() {
   // The Christmas deal and free shipping are US-only (Shopify discount is
   // limited to the US market), so other countries get a neutral message.
+  // After Dec 27 US shoppers get carrier rates at 30% off instead.
   const isUS = (await getShopperCountry()) === "US";
-  const message = isUS
-    ? announcement.message
-    : announcement.otherCountriesMessage;
+  const message = !isUS
+    ? announcement.otherCountriesMessage
+    : christmasDealActive()
+      ? announcement.message
+      : announcement.usAfterChristmasMessage;
   return (
     <div
       className="bg-gilded-gold text-aubergine-ink fixed inset-x-0 z-40 flex items-center justify-center px-[var(--gutter)]"

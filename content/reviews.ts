@@ -1,3 +1,5 @@
+import { christmasDealActive } from "./announcement";
+
 // Customer reviews (Judge.me) and the trust line under "Add to cart".
 //
 // The reviews themselves are NOT stored here. They come live from the
@@ -28,21 +30,15 @@ export const reviews: {
 };
 
 /**
- * Free US shipping ends with the Christmas deal: midnight ET after Dec 27,
- * 2026. From then on US orders pay the carrier rate at 30% off, so the trust
- * line drops "Free US shipping" by itself at that moment.
- */
-export const FREE_US_SHIPPING_ENDS = new Date("2026-12-28T05:00:00Z");
-
-/**
  * Short reassurance right under the buy button. US shoppers see the shipping
  * line; everyone else sees only the facts that hold in every market. No
  * guarantee is promised here: add one only once a returns policy exists.
  */
-export function trustLine(usShopper: boolean, now: Date = new Date()): string[] {
+export function trustLine(usShopper: boolean): string[] {
   const us = usShopper
     ? [
-        ...(now < FREE_US_SHIPPING_ENDS ? ["Free US shipping"] : []),
+        // Free US shipping ends with the Christmas deal (after Dec 27).
+        ...(christmasDealActive() ? ["Free US shipping"] : []),
         "Ships in 5–7 days from Florida",
       ]
     : [];

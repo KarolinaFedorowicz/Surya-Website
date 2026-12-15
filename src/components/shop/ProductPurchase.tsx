@@ -75,6 +75,7 @@ export default function ProductPurchase({
   purchasable,
   shopperCountryName,
   usOffer = false,
+  usShippingDiscount = false,
   rating = null,
 }: {
   productName: string;
@@ -88,6 +89,8 @@ export default function ProductPurchase({
   shopperCountryName: string;
   /** US shoppers get free shipping and the Christmas deal; others don't. */
   usOffer?: boolean;
+  /** After the Christmas deal: US shipping is the carrier rate, 30% off. */
+  usShippingDiscount?: boolean;
   /** Judge.me average and review count; null hides the stars line. */
   rating?: { average: number; count: number } | null;
 }) {
@@ -425,7 +428,9 @@ export default function ProductPurchase({
               {quantity} × {variant.label} ·{" "}
               {usOffer
                 ? "free US shipping · tax at checkout"
-                : "tax and shipping at checkout"}
+                : usShippingDiscount
+                  ? "US shipping: carrier rate, 30% off at checkout · tax at checkout"
+                  : "tax and shipping at checkout"}
             </p>
             {usOffer && (
               <p className="text-caption mt-1 opacity-75">
@@ -465,7 +470,7 @@ export default function ProductPurchase({
                 paying. Shipping only for US shoppers (see usOffer); "Free US
                 shipping" drops off by itself after Dec 27. */}
             <ul className="text-caption mt-4 flex max-w-[26rem] flex-wrap gap-x-4 gap-y-1 opacity-75">
-              {trustLine(usOffer).map(
+              {trustLine(usOffer || usShippingDiscount).map(
                 (item) => (
                   <li key={item} className="flex items-center gap-1.5">
                     <span aria-hidden="true" className="text-gilded-gold">
