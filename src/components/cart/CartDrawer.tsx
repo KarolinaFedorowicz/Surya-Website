@@ -275,12 +275,12 @@ export default function CartDrawer() {
                 <>
                   Free shipping in the US.{" "}
                   {cart.originalSubtotal
-                    ? "Christmas Gift Deal applied: 2 bags for $116."
-                    : "Christmas Gift Deal: add 2 bags and pay $116."}{" "}
+                    ? "Pack price applied."
+                    : "2 bags for $116, 3 for $165, 5 for $250."}{" "}
                   Tax and subscription discounts are applied at checkout.
                 </>
               ) : (cart.countryCode ?? "US") === "US" ? (
-                "US shipping: carrier rate, 30% off at checkout. Tax and subscription discounts are applied there too."
+                `${cart.originalSubtotal ? "Pack price applied. " : "3 bags for $165, 5 for $250. "}US shipping: carrier rate, 30% off at checkout. Tax and subscription discounts are applied there too.`
               ) : (
                 "Tax and shipping at checkout. Subscription discounts are applied there too."
               )}

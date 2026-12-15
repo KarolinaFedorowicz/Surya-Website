@@ -15,6 +15,7 @@ import { trackPixel, variantNumericId } from "@/lib/meta-pixel";
 import Divider from "@/components/ui/Divider";
 import Stars from "@/components/ui/Stars";
 import { trustLine } from "@content/reviews";
+import { offEachBag, packsFor } from "@content/packs";
 import {
   buttonBase,
   buttonSize,
@@ -94,6 +95,8 @@ export default function ProductPurchase({
   /** Judge.me average and review count; null hides the stars line. */
   rating?: { average: number; count: number } | null;
 }) {
+  // Packs (3 for $165, 5 for $250) are US-only Shopify discounts.
+  const showPacks = usOffer || usShippingDiscount;
   const [index, setIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [pending, startTransition] = useTransition();
@@ -193,7 +196,10 @@ export default function ProductPurchase({
 
   if (!variant) return null;
 
-  const subtotal = variant.amount * quantity;
+  const fullSubtotal = variant.amount * quantity;
+  const perBagOff = showPacks ? offEachBag(quantity) : 0;
+  const subtotal = Math.max(0, variant.amount - perBagOff) * quantity;
+  const packs = showPacks ? packsFor() : [];
   const ordinal = String(index + 1).padStart(2, "0");
 
   function buy() {
@@ -213,7 +219,7 @@ export default function ProductPurchase({
         content_type: "product",
         content_name: productName,
         contents: [{ id: variantNumericId(variant.id!), quantity }],
-        value: variant.amount * quantity,
+        value: subtotal,
         currency: variant.currencyCode,
       });
 
@@ -358,6 +364,62 @@ export default function ProductPurchase({
             </div>
           </fieldset>
 
+          {packs.length > 0 && (
+            <fieldset className="mt-9">
+              <legend className="text-eyebrow tracking-eyebrow mb-3 uppercase opacity-70">
+                Choose your pack
+              </legend>
+              <div className="grid max-w-[32rem] grid-cols-2 gap-3">
+                {packs.map((pack) => {
+                  const each = Math.max(0, variant.amount - pack.offEachBag);
+                  const selected = quantity === pack.quantity;
+                  return (
+                    <button
+                      key={pack.quantity}
+                      type="button"
+                      onClick={() => setQuantity(pack.quantity)}
+                      aria-pressed={selected}
+                      className={`flex items-stretch gap-3 border p-2 text-left transition-colors duration-[var(--dur-hover)] ease-[var(--ease-exhale)] ${
+                        selected
+                          ? "border-aubergine-ink bg-warm-ivory"
+                          : "border-gilded-gold/60 hover:bg-warm-ivory"
+                      }`}
+                    >
+                      {pack.image && (
+                        <span className="relative aspect-[3/4] w-14 shrink-0 overflow-hidden">
+                          <Image
+                            src={pack.image.src}
+                            alt={pack.image.alt}
+                            fill
+                            sizes="56px"
+                            className="object-cover"
+                          />
+                        </span>
+                      )}
+                      <span className="flex flex-col justify-center py-1">
+                        <span className="text-caption tracking-caption uppercase">
+                          {pack.name}
+                        </span>
+                        <span className="font-display text-body mt-1">
+                          {format.format(each * pack.quantity)}
+                          {pack.offEachBag > 0 && (
+                            <s className="text-caption ml-2 opacity-45">
+                              <span className="sr-only">Was </span>
+                              {format.format(variant.amount * pack.quantity)}
+                            </s>
+                          )}
+                        </span>
+                        <span className="text-caption opacity-60">
+                          {format.format(each)} a bag
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+          )}
+
           <div className="mt-7">
             <label
               htmlFor="quantity"
@@ -417,6 +479,12 @@ export default function ProductPurchase({
                 Subtotal
               </p>
               <p aria-live="polite" className="font-display text-h3">
+                {perBagOff > 0 && (
+                  <s className="mr-3 opacity-45">
+                    <span className="sr-only">Was </span>
+                    {format.format(fullSubtotal)}
+                  </s>
+                )}
                 {format.format(subtotal)}
               </p>
             </div>
@@ -428,11 +496,13 @@ export default function ProductPurchase({
                   ? "US shipping: carrier rate, 30% off at checkout · tax at checkout"
                   : "tax and shipping at checkout"}
             </p>
-            {usOffer && (
+            {showPacks && (
               <p className="text-caption mt-1 opacity-75">
-                {quantity >= 2
-                  ? "Christmas Gift Deal: 2 bags for $116, applied at checkout"
-                  : "Christmas Gift Deal: 2 bags for $116"}
+                {perBagOff > 0
+                  ? "Pack price, applied automatically at checkout"
+                  : usOffer
+                    ? "2 bags for $116 · 3 for $165 · 5 for $250"
+                    : "3 bags for $165 · 5 for $250"}
               </p>
             )}
           </div>
