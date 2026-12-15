@@ -1,9 +1,8 @@
 // FAQ — shown at the bottom of the home page and of /shop.
 //
 // Facts here come from the pouch (serving size, servings per bag, ingredients)
-// and from content/product.ts (shipping timeline). Two answers carry a
-// "CONFIRM" note: they are reasonable but were not checked against a lab
-// result or the warehouse, so Karolina should confirm or edit them.
+// and from content/product.ts (shipping timeline). Caffeine and shipping
+// wording confirmed by Karolina on Dec 15, 2026.
 //
 // No health claims on purpose: describe the drink, not what it does to you.
 
@@ -33,9 +32,8 @@ export const faq: {
         "Chop or shave about 30g, melt it in warm water and bring it to a light simmer without boiling. Whisk or blend until smooth, then add plant milk or honey if you like.",
     },
     {
-      // CONFIRM: no lab test for Surya's caffeine yet. 30g of pure cacao
-      // typically has roughly 20–40mg. Replace with a measured number if
-      // one becomes available.
+      // Wording approved by Karolina (Dec 15). No lab number for Surya yet;
+      // 30g of pure cacao typically has roughly 20–40mg.
       question: "Does it have caffeine?",
       answer:
         "A little. A cup has far less caffeine than a cup of coffee. Cacao's main natural stimulant is theobromine, which most people find gentler. If you're sensitive to caffeine, start with a smaller serving.",
@@ -46,11 +44,12 @@ export const faq: {
         "Only cacao beans: 100% pure ceremonial cacao, single-origin from partner families in Pimentel, Dominican Republic. Vegan, gluten-free and unsweetened.",
     },
     {
-      // CONFIRM: shipping days and that US shipping stays free after the
-      // Christmas deal ends.
-      question: "How fast does it ship?",
+      // Confirmed by Karolina (Dec 15): free US shipping ends with the
+      // Christmas deal on Dec 27; after that US orders pay the carrier rate
+      // at 30% off. Remove the first sentence's date once it has passed.
+      question: "How fast does it ship, and what does it cost?",
       answer:
-        "Orders ship within 5–7 days from our US warehouse in Florida, and shipping is free within the US.",
+        "Orders ship within 5–7 days from our US warehouse in Florida. US shipping is free through December 27. After that, you pay the carrier's rate with 30% off, shown at checkout.",
     },
     {
       question: "How should I store it?",

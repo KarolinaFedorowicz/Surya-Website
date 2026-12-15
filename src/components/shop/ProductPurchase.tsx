@@ -462,9 +462,10 @@ export default function ProductPurchase({
             )}
 
             {/* Trust line: the reassurance a buyer looks for right before
-                paying. Free shipping only for US shoppers (see usOffer). */}
+                paying. Shipping only for US shoppers (see usOffer); "Free US
+                shipping" drops off by itself after Dec 27. */}
             <ul className="text-caption mt-4 flex max-w-[26rem] flex-wrap gap-x-4 gap-y-1 opacity-75">
-              {[...(usOffer ? trustLine.us : []), ...trustLine.everywhere].map(
+              {trustLine(usOffer).map(
                 (item) => (
                   <li key={item} className="flex items-center gap-1.5">
                     <span aria-hidden="true" className="text-gilded-gold">
