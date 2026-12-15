@@ -9,7 +9,6 @@ import RitualSteps from "@/components/sections/RitualSteps";
 import About from "@/components/sections/About";
 import Product from "@/components/sections/Product";
 import JoinTheTribe from "@/components/sections/JoinTheTribe";
-import StockPopup from "@/components/marketing/StockPopup";
 
 // Community Proof (customer screenshots) lives on /shop only, by Karolina's
 // choice. It is not on the home page.
@@ -24,7 +23,6 @@ export default function HomePage() {
       <About />
       <Product />
       <JoinTheTribe />
-      <StockPopup />
     </>
   );
 }
