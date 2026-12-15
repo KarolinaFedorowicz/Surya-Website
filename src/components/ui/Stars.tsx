@@ -2,6 +2,9 @@
  * Five stars, filled to the rating (partial fill for averages like 4.7).
  * Gold on the light ground, like the other rules. Decorative: the caller
  * always prints the number beside it, so the stars are aria-hidden.
+ *
+ * NOT `inline-block`: globals.css defines --spacing-block, so in this project
+ * Tailwind also reads `inline-block` as an inline-size utility (24px wide).
  */
 export default function Stars({
   rating,
@@ -14,7 +17,7 @@ export default function Stars({
   return (
     <span
       aria-hidden="true"
-      className={`relative inline-block leading-none tracking-[0.1em] ${className}`}
+      className={`relative inline-flex whitespace-nowrap leading-none tracking-[0.1em] ${className}`}
     >
       <span className="text-gilded-gold/35">★★★★★</span>
       <span
