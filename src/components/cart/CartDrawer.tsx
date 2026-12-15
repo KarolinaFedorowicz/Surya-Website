@@ -239,6 +239,8 @@ export default function CartDrawer() {
                     : "Christmas Gift Deal: add 2 bags and pay $116."}{" "}
                   Tax and subscription discounts are applied at checkout.
                 </>
+              ) : (cart.countryCode ?? "US") === "US" ? (
+                "US shipping: carrier rate, 30% off at checkout. Tax and subscription discounts are applied there too."
               ) : (
                 "Tax and shipping at checkout. Subscription discounts are applied there too."
               )}

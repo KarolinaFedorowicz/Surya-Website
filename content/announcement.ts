@@ -17,11 +17,14 @@ export const announcement: {
   message: string;
   /** Shown everywhere else, so no one outside the US sees the US-only deal. */
   otherCountriesMessage: string;
+  /** Shown to US shoppers after the Christmas deal ends (Dec 28 onward). */
+  usAfterChristmasMessage: string;
   /** Optional — makes the whole bar a link. */
   href?: string;
 } = {
   message: "Christmas Gift Deal: 2 bags for $116 with free shipping in US",
   otherCountriesMessage:
     "100% pure ceremonial cacao, family-made with Dominican farmers",
+  usAfterChristmasMessage: "US shipping: carrier rate, 30% off at checkout",
   href: "/shop",
 };

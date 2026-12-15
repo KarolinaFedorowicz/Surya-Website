@@ -163,6 +163,7 @@ export default async function ShopProduct() {
         purchasable={Boolean(live)}
         shopperCountryName={countryName}
         usOffer={country === "US" && christmasDealActive()}
+        usShippingDiscount={country === "US" && !christmasDealActive()}
       />
 
       {!live && (
