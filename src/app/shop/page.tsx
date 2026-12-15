@@ -18,13 +18,29 @@
 import ShopProduct from "@/components/sections/ShopProduct";
 import CommunityProof from "@/components/sections/CommunityProof";
 import RitualSteps from "@/components/sections/RitualSteps";
+import Reviews from "@/components/sections/Reviews";
+import Faq from "@/components/sections/Faq";
+import { getReviews, shopifyConfigured } from "@/lib/shopify";
 
-export default function ShopPage() {
+// Reviews (Judge.me star ratings) sit right under the product, ahead of the
+// customer screenshots, and the FAQ closes the page: the last thing a buyer
+// reads before scrolling back up to the button.
+export default async function ShopPage() {
+  const reviewSummary = shopifyConfigured ? await getReviews() : null;
+
   return (
     <>
-      <ShopProduct />
+      <ShopProduct
+        rating={
+          reviewSummary
+            ? { average: reviewSummary.average, count: reviewSummary.count }
+            : null
+        }
+      />
+      <Reviews summary={reviewSummary} />
       <CommunityProof />
       <RitualSteps />
+      <Faq />
     </>
   );
 }

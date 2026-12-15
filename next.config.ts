@@ -12,6 +12,12 @@ const nextConfig: NextConfig = {
         hostname: "cdn.shopify.com",
         pathname: "/**",
       },
+      // Customer photos attached to Judge.me reviews (Reviews.tsx).
+      {
+        protocol: "https",
+        hostname: "review-images.judgeme.com",
+        pathname: "/**",
+      },
     ],
   },
 };

@@ -93,7 +93,12 @@ function flagDiscrepancies(live: PurchaseVariant[]) {
   }
 }
 
-export default async function ShopProduct() {
+export default async function ShopProduct({
+  rating = null,
+}: {
+  /** Judge.me average and count, shown under the name. Null hides it. */
+  rating?: { average: number; count: number } | null;
+} = {}) {
   // In the shopper's market, so each size's price and its "Sold out" state
   // match what a cart in that market can actually hold.
   const country = await getShopperCountry();
@@ -164,6 +169,7 @@ export default async function ShopProduct() {
         shopperCountryName={countryName}
         usOffer={country === "US" && christmasDealActive()}
         usShippingDiscount={country === "US" && !christmasDealActive()}
+        rating={rating}
       />
 
       {!live && (
