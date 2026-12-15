@@ -623,3 +623,96 @@ export async function removeCartLines(
   );
   return unwrap(data, "cartLinesRemove");
 }
+
+/*
+ * ---- Reviews (Judge.me) ----
+ *
+ * Judge.me writes each product's reviews into a product metafield,
+ * `judgeme.review_widget_data`, as a JSON string. The Storefront API only
+ * returns it once that metafield has a definition with Storefront access (see
+ * content/reviews.ts for the admin steps). Until then this returns null and
+ * the page shows no stars or reviews section, rather than "0 reviews".
+ *
+ * Judge.me only keeps the newest few reviews in that metafield (5 at the time
+ * of writing), so the list is "latest reviews", while the count and average
+ * cover every review.
+ */
+
+export type Review = {
+  id: string;
+  rating: number;
+  title: string;
+  body: string;
+  reviewer: string;
+  verified: boolean;
+  createdAt: string;
+  photos: string[];
+};
+
+export type ReviewSummary = {
+  count: number;
+  average: number;
+  reviews: Review[];
+};
+
+const REVIEWS_QUERY = /* GraphQL */ `
+  query Reviews($handle: String!) {
+    product(handle: $handle) {
+      metafield(namespace: "judgeme", key: "review_widget_data") {
+        value
+      }
+    }
+  }
+`;
+
+type JudgeMeWidgetData = {
+  number_of_reviews?: number;
+  average_rating?: string | number;
+  reviews?: {
+    uuid: string;
+    rating: number | string;
+    title?: string;
+    body?: string;
+    reviewer_name?: string;
+    verified_buyer?: boolean;
+    created_at?: string;
+    pictures_urls?: { original?: string }[];
+  }[];
+};
+
+export async function getReviews(
+  handle: string = PRODUCT_HANDLE,
+): Promise<ReviewSummary | null> {
+  const data = await storefront<{
+    product: { metafield: { value: string } | null } | null;
+  }>(REVIEWS_QUERY, { handle });
+  const raw = data?.product?.metafield?.value;
+  if (!raw) return null;
+
+  try {
+    const parsed: JudgeMeWidgetData = JSON.parse(raw);
+    const count = Number(parsed.number_of_reviews ?? 0);
+    const average = Number(parsed.average_rating ?? 0);
+    if (!count || !Number.isFinite(average)) return null;
+
+    return {
+      count,
+      average,
+      reviews: (parsed.reviews ?? []).map((r) => ({
+        id: r.uuid,
+        rating: Number(r.rating) || 0,
+        title: r.title ?? "",
+        body: r.body ?? "",
+        reviewer: r.reviewer_name ?? "Customer",
+        verified: Boolean(r.verified_buyer),
+        createdAt: r.created_at ?? "",
+        photos: (r.pictures_urls ?? [])
+          .map((p) => p.original)
+          .filter((u): u is string => Boolean(u)),
+      })),
+    };
+  } catch (error) {
+    console.error("Judge.me review data could not be parsed", error);
+    return null;
+  }
+}

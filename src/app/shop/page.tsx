@@ -19,7 +19,9 @@ import ShopProduct from "@/components/sections/ShopProduct";
 import CommunityProof from "@/components/sections/CommunityProof";
 import RitualSteps from "@/components/sections/RitualSteps";
 import { product } from "@content/product";
-import { getProduct, shopifyConfigured } from "@/lib/shopify";
+import Reviews from "@/components/sections/Reviews";
+import Faq from "@/components/sections/Faq";
+import { getProduct, getReviews, shopifyConfigured } from "@/lib/shopify";
 import { SITE_NAME, SITE_URL, jsonLd } from "@/lib/site";
 
 export const metadata = {
@@ -37,12 +39,13 @@ export const metadata = {
  * crawls from the US, and Merchant Center compares this price with the US
  * feed. The 500g variant only, the one size the page sells.
  *
- * No aggregateRating on purpose. Google only allows star ratings that come
- * from a real review system on the page; hand-picked screenshots don't count,
- * and made-up numbers can get the page a manual penalty. Add it once a review
- * app is live.
+ * aggregateRating comes only from Judge.me, the real review system shown on
+ * the page (never from the hand-picked screenshots), and only when there is
+ * at least one review.
  */
-async function productJsonLd() {
+async function productJsonLd(
+  rating: { average: number; count: number } | null,
+) {
   const live = shopifyConfigured ? await getProduct("US") : null;
   const variant = live?.variants.find(
     (v) => v.title.replace(/\s+/g, "").toLowerCase() === "500g",
@@ -76,11 +79,27 @@ async function productJsonLd() {
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@type": "Organization", name: SITE_NAME },
     },
+    ...(rating && rating.count > 0
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: rating.average.toFixed(1),
+            reviewCount: rating.count,
+          },
+        }
+      : {}),
   };
 }
 
+// Reviews (Judge.me star ratings) sit right under the product, ahead of the
+// customer screenshots, and the FAQ closes the page: the last thing a buyer
+// reads before scrolling back up to the button.
 export default async function ShopPage() {
-  const data = await productJsonLd();
+  const reviewSummary = shopifyConfigured ? await getReviews() : null;
+  const rating = reviewSummary
+    ? { average: reviewSummary.average, count: reviewSummary.count }
+    : null;
+  const data = await productJsonLd(rating);
 
   return (
     <>
@@ -88,9 +107,11 @@ export default async function ShopPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(data) }}
       />
-      <ShopProduct />
+      <ShopProduct rating={rating} />
+      <Reviews summary={reviewSummary} />
       <CommunityProof />
       <RitualSteps />
+      <Faq />
     </>
   );
 }

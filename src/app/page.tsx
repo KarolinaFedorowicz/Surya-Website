@@ -9,7 +9,7 @@ import RitualSteps from "@/components/sections/RitualSteps";
 import About from "@/components/sections/About";
 import Product from "@/components/sections/Product";
 import JoinTheTribe from "@/components/sections/JoinTheTribe";
-import StockPopup from "@/components/marketing/StockPopup";
+import Faq from "@/components/sections/Faq";
 import { SITE_NAME, SITE_URL, jsonLd } from "@/lib/site";
 import { footer } from "@content/footer";
 
@@ -46,7 +46,7 @@ export default function HomePage() {
       <About />
       <Product />
       <JoinTheTribe />
-      <StockPopup />
+      <Faq />
     </>
   );
 }
