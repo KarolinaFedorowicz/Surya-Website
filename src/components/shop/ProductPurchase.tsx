@@ -73,6 +73,7 @@ export default function ProductPurchase({
   purchasable,
   shopperCountryName,
   usOffer = false,
+  usShippingDiscount = false,
 }: {
   productName: string;
   variants: PurchaseVariant[];
@@ -85,6 +86,8 @@ export default function ProductPurchase({
   shopperCountryName: string;
   /** US shoppers get free shipping and the Christmas deal; others don't. */
   usOffer?: boolean;
+  /** After the Christmas deal: US shipping is the carrier rate, 30% off. */
+  usShippingDiscount?: boolean;
 }) {
   const [index, setIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
@@ -407,7 +410,9 @@ export default function ProductPurchase({
               {quantity} × {variant.label} ·{" "}
               {usOffer
                 ? "free US shipping · tax at checkout"
-                : "tax and shipping at checkout"}
+                : usShippingDiscount
+                  ? "US shipping: carrier rate, 30% off at checkout · tax at checkout"
+                  : "tax and shipping at checkout"}
             </p>
             {usOffer && (
               <p className="text-caption mt-1 opacity-75">
