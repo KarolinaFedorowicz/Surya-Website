@@ -209,11 +209,7 @@ export default function ProductPurchase({
         currency: variant.currencyCode,
       });
 
-      // No drawer here: CartProvider's addItem already queues the
-      // subscribe-upsell modal for the line just added, and opening the
-      // drawer underneath it at the same time would just be a second,
-      // un-interactable overlay stacked behind the first. The header's Cart
-      // button is there if the buyer wants to review the cart separately.
+      // CartProvider's addItem opens the cart drawer itself.
     });
   }
 
