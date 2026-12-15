@@ -85,17 +85,21 @@ export default function Nav() {
         </Button>
       </div>
 
-      {/* Mobile trigger */}
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls="mobile-nav"
-        aria-label={open ? "Close menu" : "Open menu"}
-        onClick={() => setOpen((v) => !v)}
-        className="text-caption tracking-caption uppercase lg:hidden"
-      >
-        {open ? "Close" : "Menu"}
-      </button>
+      {/* Mobile: always-visible cart icon with live count, then the menu
+          trigger. */}
+      <div className="flex items-center gap-4 lg:hidden">
+        <CartButton variant="icon" />
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((v) => !v)}
+          className="text-caption tracking-caption uppercase"
+        >
+          {open ? "Close" : "Menu"}
+        </button>
+      </div>
 
       {/* Mobile drawer */}
       <div
