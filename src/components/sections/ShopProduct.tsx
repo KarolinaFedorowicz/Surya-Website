@@ -1,4 +1,5 @@
 import { product } from "@content/product";
+import { christmasDealActive } from "@content/announcement";
 import Section from "@/components/layout/Section";
 import Reveal from "@/components/ui/Reveal";
 import ProductPurchase, {
@@ -161,7 +162,7 @@ export default async function ShopProduct() {
         images={PHOTOGRAPHS}
         purchasable={Boolean(live)}
         shopperCountryName={countryName}
-        usOffer={country === "US"}
+        usOffer={country === "US" && christmasDealActive()}
       />
 
       {!live && (

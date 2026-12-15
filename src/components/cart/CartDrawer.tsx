@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useCart } from "./CartProvider";
 import { formatMoney } from "@/lib/money";
+import { christmasDealActive } from "@content/announcement";
 import { buttonBase, buttonSize, buttonSkin } from "@/components/ui/buttonStyles";
 import { trackPixel, variantNumericId } from "@/lib/meta-pixel";
 
@@ -230,7 +231,7 @@ export default function CartDrawer() {
               </p>
             </div>
             <p className="text-caption mt-2 opacity-55">
-              {(cart.countryCode ?? "US") === "US" ? (
+              {(cart.countryCode ?? "US") === "US" && christmasDealActive() ? (
                 <>
                   Free shipping in the US.{" "}
                   {cart.originalSubtotal

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { announcement } from "@content/announcement";
+import { announcement, christmasDealActive } from "@content/announcement";
 import { getShopperCountry } from "@/lib/shopper-country";
 
 /**
@@ -15,7 +15,7 @@ import { getShopperCountry } from "@/lib/shopper-country";
 export default async function Banner() {
   // The Christmas deal and free shipping are US-only (Shopify discount is
   // limited to the US market), so other countries get a neutral message.
-  const isUS = (await getShopperCountry()) === "US";
+  const isUS = (await getShopperCountry()) === "US" && christmasDealActive();
   const message = isUS
     ? announcement.message
     : announcement.otherCountriesMessage;
