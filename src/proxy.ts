@@ -3,6 +3,7 @@ import {
   COUNTRY_COOKIE,
   COUNTRY_OVERRIDE_MAX_AGE,
   DEFAULT_COUNTRY,
+  marketCountry,
   normalizeCountry,
 } from "@/lib/country";
 
@@ -18,9 +19,14 @@ import {
 const LEGACY_CART_COOKIE = "surya_cart_id";
 
 export function proxy(request: NextRequest) {
-  const override = normalizeCountry(request.nextUrl.searchParams.get("country"));
-  const saved = normalizeCountry(request.cookies.get(COUNTRY_COOKIE)?.value);
-  const detected = normalizeCountry(request.headers.get("x-vercel-ip-country"));
+  const override = marketCountry(
+    normalizeCountry(request.nextUrl.searchParams.get("country")),
+  );
+  const rawSaved = normalizeCountry(request.cookies.get(COUNTRY_COOKIE)?.value);
+  const saved = marketCountry(rawSaved);
+  const detected = marketCountry(
+    normalizeCountry(request.headers.get("x-vercel-ip-country")),
+  );
   const country = override ?? saved ?? detected ?? DEFAULT_COUNTRY;
 
   // Written onto the request too, so server components and actions rendering
@@ -37,8 +43,12 @@ export function proxy(request: NextRequest) {
       path: "/",
       maxAge: COUNTRY_OVERRIDE_MAX_AGE,
     });
-  } else if (!saved) {
-    response.cookies.set(COUNTRY_COOKIE, country, { sameSite: "lax", path: "/" });
+  } else if (!saved || saved !== rawSaved) {
+    // No cookie yet, or an old one holding a country with no market (DO, MX…).
+    response.cookies.set(COUNTRY_COOKIE, country, {
+      sameSite: "lax",
+      path: "/",
+    });
   }
 
   if (hadLegacyCart) response.cookies.delete(LEGACY_CART_COOKIE);
