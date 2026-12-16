@@ -36,8 +36,8 @@ import { getShopperCountry } from "@/lib/shopper-country";
  * then its back, then three ritual shots. All are near-3:4, the plate's own
  * aspect, so none is cropped hard.
  *
- * The old meadow frames (cacao-shop1.jpg, cacao-shop2.png) and the studio
- * packshot are still in public/assets/photos if you want them back.
+ * Only the 500g (17.6 oz) pouch is sold, so every pouch shown here must be
+ * the 500g one. The old 300g pouch photos were removed from the repo.
  */
 const PHOTOGRAPHS = [
   {
