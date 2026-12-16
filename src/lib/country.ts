@@ -17,11 +17,62 @@
  *   3. x-vercel-ip-country, Vercel's geo header. Stored as a session cookie,
  *                    so it is re-detected next browser session.
  *   4. "US"          no header locally, or outside Vercel.
+ * A country with no Shopify market (see SELLABLE_COUNTRIES) becomes "US".
  */
 
 export const COUNTRY_COOKIE = "surya_country";
 export const COUNTRY_OVERRIDE_MAX_AGE = 60 * 60 * 24 * 30;
 export const DEFAULT_COUNTRY = "US";
+
+/**
+ * Countries with an active Shopify market (Settings > Markets, Dec 2026).
+ * Any other country has no price or stock in Shopify, so its carts said
+ * "Not available in your region" (e.g. visitors from the Dominican Republic,
+ * Mexico or the UK). Those shoppers now browse and buy as US shoppers: USD
+ * prices, and checkout asks for a delivery address in a country we ship to.
+ * Keep in step with Shopify Markets.
+ */
+const SELLABLE_COUNTRIES = new Set([
+  "US",
+  "CA",
+  "AE",
+  "LB",
+  // Europe market
+  "AT",
+  "BE",
+  "BG",
+  "HR",
+  "CY",
+  "CZ",
+  "DK",
+  "EE",
+  "FI",
+  "FR",
+  "DE",
+  "GR",
+  "HU",
+  "IT",
+  "LV",
+  "LT",
+  "LU",
+  "MD",
+  "NL",
+  "NO",
+  "PL",
+  "PT",
+  "RO",
+  "SK",
+  "SI",
+  "ES",
+  "SE",
+  "IE",
+]);
+
+/** The country Shopify should price and stock the cart for. */
+export function marketCountry(code: string | null): string | null {
+  if (!code) return null;
+  return SELLABLE_COUNTRIES.has(code) ? code : DEFAULT_COUNTRY;
+}
 
 const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
 
@@ -30,7 +81,9 @@ const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
  * a region is rejected: an unknown CountryCode is a GraphQL error, and that
  * would take the shop page down to its offline fallback.
  */
-export function normalizeCountry(value: string | null | undefined): string | null {
+export function normalizeCountry(
+  value: string | null | undefined,
+): string | null {
   const code = value?.trim().toUpperCase();
   if (!code || !/^[A-Z]{2}$/.test(code)) return null;
 
