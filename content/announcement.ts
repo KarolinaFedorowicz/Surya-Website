@@ -19,6 +19,9 @@ export const announcement: {
   otherCountriesMessage: string;
   /** Shown to US shoppers after the Christmas deal ends (Dec 28 onward). */
   usAfterChristmasMessage: string;
+  /** Shown to Canadian shoppers. Mirrors the Shopify rate "Canada shipping,
+   * 2+ bags" ($5, carts of $100 USD or more). */
+  canadaMessage: string;
   /** Optional — makes the whole bar a link. */
   href?: string;
 } = {
@@ -26,5 +29,6 @@ export const announcement: {
   otherCountriesMessage:
     "100% pure ceremonial cacao, family-made with Dominican farmers",
   usAfterChristmasMessage: "US shipping: carrier rate, 30% off at checkout",
+  canadaMessage: "Shipping to Canada: $5 when you buy 2 bags or more",
   href: "/shop",
 };

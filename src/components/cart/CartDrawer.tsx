@@ -279,6 +279,8 @@ export default function CartDrawer() {
                     : "2 bags for $116, 3 for $165, 5 for $250."}{" "}
                   Tax and subscription discounts are applied at checkout.
                 </>
+              ) : cart.countryCode === "CA" ? (
+                "Shipping to Canada: $5 when you buy 2 bags or more, otherwise carrier rate. Tax at checkout."
               ) : (cart.countryCode ?? "US") === "US" ? (
                 `${cart.originalSubtotal ? "Pack price applied. " : "3 bags for $165, 5 for $250. "}US shipping: carrier rate, 30% off at checkout. Tax and subscription discounts are applied there too.`
               ) : (

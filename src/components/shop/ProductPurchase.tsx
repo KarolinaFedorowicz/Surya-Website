@@ -78,6 +78,7 @@ export default function ProductPurchase({
   usOffer = false,
   usShippingDiscount = false,
   rating = null,
+  canadaShipping = false,
 }: {
   productName: string;
   variants: PurchaseVariant[];
@@ -94,6 +95,8 @@ export default function ProductPurchase({
   usShippingDiscount?: boolean;
   /** Judge.me average and review count; null hides the stars line. */
   rating?: { average: number; count: number } | null;
+  /** Canadian shoppers: $5 shipping on 2+ bags (Shopify flat rate). */
+  canadaShipping?: boolean;
 }) {
   // Packs (3 for $165, 5 for $250) are US-only Shopify discounts.
   const showPacks = usOffer || usShippingDiscount;
@@ -494,7 +497,11 @@ export default function ProductPurchase({
                 ? "free US shipping · tax at checkout"
                 : usShippingDiscount
                   ? "US shipping: carrier rate, 30% off at checkout · tax at checkout"
-                  : "tax and shipping at checkout"}
+                  : canadaShipping
+                    ? quantity >= 2
+                      ? "$5 shipping to Canada · tax at checkout"
+                      : "$5 shipping to Canada on 2+ bags · tax at checkout"
+                    : "tax and shipping at checkout"}
             </p>
             {showPacks && (
               <p className="text-caption mt-1 opacity-75">
