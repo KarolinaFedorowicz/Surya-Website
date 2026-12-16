@@ -170,6 +170,7 @@ export default async function ShopProduct({
         usOffer={country === "US" && christmasDealActive()}
         usShippingDiscount={country === "US" && !christmasDealActive()}
         rating={rating}
+        canadaShipping={country === "CA"}
       />
 
       {!live && (
