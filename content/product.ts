@@ -19,5 +19,5 @@ export const product: {
   // 1 kg) are hidden — see SHOWN_SIZES in ShopProduct.tsx.
   variants: [{ size: "500g", price: "$65" }],
 
-  shippingTimeline: "Ships in 5–7 days",
+  shippingTimeline: "Ships in 2–3 days",
 };

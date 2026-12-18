@@ -39,7 +39,7 @@ export function trustLine(usShopper: boolean): string[] {
     ? [
         // Free US shipping ends with the Christmas deal (after Dec 27).
         ...(christmasDealActive() ? ["Free US shipping"] : []),
-        "Ships in 5–7 days from Florida",
+        "Ships in 2–3 days from Florida",
       ]
     : [];
   return [...us, "100% pure cacao, nothing added", "Secure Shopify checkout"];
