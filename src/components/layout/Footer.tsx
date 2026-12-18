@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { footer } from "@content/footer";
+import { company } from "@content/policies";
 import { navigation } from "@content/navigation";
 import LogoMark from "@/components/ui/LogoMark";
 import SocialIcon, { hasIcon } from "@/components/ui/SocialIcon";
@@ -10,9 +11,8 @@ import Divider from "@/components/ui/Divider";
  * Site footer. Dark surface recipe: Deep Cacao Night ground, Sand Paper text,
  * gold accents — which is the one place gold clears AA as lettering (5.96:1).
  *
- * MISSING (Input 4): shipping, return and privacy policy have no destinations.
- * Per your instruction they render as visibly inert labels rather than links,
- * so the gap is legible on the page instead of hidden. Nothing is guessed at.
+ * Bottom row: copyright, where the cacao is made and the company is
+ * registered, and the shipping / returns / privacy policy links.
  */
 
 const linkClass = "link-draw text-caption tracking-caption";
@@ -85,21 +85,20 @@ export default function Footer() {
         </div>
 
         <div className="border-gilded-gold/30 mt-[var(--space-block)] flex flex-wrap items-center justify-between gap-6 border-t pt-8">
-          <p className="text-caption tracking-caption opacity-70">
-            © {footer.copyrightYear} {footer.legalName}
-          </p>
+          <div className="text-caption tracking-caption space-y-1 opacity-70">
+            <p>
+              © {footer.copyrightYear} {company.legalName}
+            </p>
+            <p>{company.madeIn}</p>
+            <p>{company.registered}</p>
+          </div>
 
-          {/* Inert until the policies exist. Not links — there is nowhere to go. */}
           <ul className="flex flex-wrap gap-6">
-            {["Shipping", "Returns", "Privacy"].map((label) => (
-              <li key={label}>
-                <span
-                  title="Not written yet"
-                  aria-disabled="true"
-                  className="text-caption tracking-caption cursor-not-allowed opacity-40"
-                >
-                  {label}
-                </span>
+            {footer.policies.map((policy) => (
+              <li key={policy.label}>
+                <Link href={policy.href} className={linkClass}>
+                  {policy.label}
+                </Link>
               </li>
             ))}
           </ul>
