@@ -9,6 +9,9 @@ const PAGES: { path: string; priority: number }[] = [
   { path: "/shop", priority: 0.9 },
   { path: "/retreats", priority: 0.5 },
   { path: "/contact", priority: 0.3 },
+  { path: "/shipping", priority: 0.2 },
+  { path: "/returns", priority: 0.2 },
+  { path: "/privacy", priority: 0.2 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

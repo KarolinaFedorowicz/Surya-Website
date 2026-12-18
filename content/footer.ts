@@ -18,9 +18,12 @@ export const footer: {
     },
   ],
 
-  // PLACEHOLDER: shipping, return and privacy policy. Still open — a store
-  // selling a physical product generally needs all three before launch.
-  policies: [],
+  // Policy pages, written Dec 18 2026 (content/policies.ts).
+  policies: [
+    { label: "Shipping", href: "/shipping" },
+    { label: "Returns", href: "/returns" },
+    { label: "Privacy", href: "/privacy" },
+  ],
 
   legalName: "Surya Cacao",
   copyrightYear: "2026",
