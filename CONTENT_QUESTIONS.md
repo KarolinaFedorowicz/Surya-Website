@@ -16,7 +16,7 @@ Answers applied. Twelve of fourteen closed; the retreat form is built.
 | 10 | Shop copy | Approved and live |
 | 11 | Retreats | Form built — name, email, contact, interest → k.fedorowicz@riftartech.com |
 | 13 | Production detail | Removed for now |
-| 14 | Shipping timeline | "Ships in 5–7 days" |
+| 14 | Shipping timeline | "Ships in 2–3 days" |
 
 ## Still open
 

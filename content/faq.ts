@@ -49,7 +49,7 @@ export const faq: {
       // at 30% off. Remove the first sentence's date once it has passed.
       question: "How fast does it ship, and what does it cost?",
       answer:
-        "Orders ship within 5–7 days from our US warehouse in Florida. US shipping is free through December 27. After that, you pay the carrier's rate with 30% off, shown at checkout.",
+        "Orders ship within 2–3 days from our US warehouse in Florida. US shipping is free through December 27. After that, you pay the carrier's rate with 30% off, shown at checkout.",
     },
     {
       question: "How should I store it?",
