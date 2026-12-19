@@ -3,8 +3,8 @@
 // Copy is Karolina's own story, edited for flow and grammar only: same facts,
 // same voice, first person throughout.
 //
-// PHOTOS: set `photo` once a portrait is in public/assets/photos/people/.
-// Until then the card shows a monogram plate instead of an empty frame.
+// PHOTOS: portraits live in public/assets/photos/people/, cropped to 4:5.
+// A person without `photo` gets a monogram plate instead of an empty frame.
 //
 // PENDING: a person with `pending: true` is not rendered. The farm partners
 // are waiting on their own words, so they stay hidden until their bios arrive.
@@ -39,10 +39,9 @@ export const people: {
       id: "karolina",
       name: "Karolina",
       role: "Founder",
-      // Temporary: the existing About photo, until her portrait for this page arrives.
       photo: {
-        src: "/assets/photos/Karo_cup.jpg",
-        alt: "Karolina drinking cacao from a dark glazed cup in a meadow at golden hour",
+        src: "/assets/photos/people/karolina.jpg",
+        alt: "Karolina in a white dress on the beach at dusk, holding a cup of cacao",
       },
       monogram: "K",
       body: [
@@ -63,11 +62,15 @@ export const people: {
       id: "violetta-and-david",
       name: "Violetta & David",
       role: "My mom and her husband",
+      photo: {
+        src: "/assets/photos/people/violetta-and-david.jpg",
+        alt: "David and Violetta smiling together in a selfie",
+      },
       monogram: "V & D",
       body: [
         "Violetta is my mom, and David is her husband. A couple of years ago they moved from Poland to the Dominican Republic, after falling in love with the island's magical energy and natural beauty.",
         "My mom is an absolute force. Born and raised in Uzbekistan, she built a life in Poland and has now settled in the Dominican Republic. She has spent decades practicing being closer to the source, and that's how she and David met: on a spiritual journey in India.",
-        "David practices holistic health. He caught lupus back in Poland, and years of antibiotic therapies left him with more damage than benefit. Like me, he took things into his own hands, and food and herbs helped him recover.",
+        "David practices holistic health. He caught Lyme disease back in Poland, and years of antibiotic therapies left him with more damage than benefit. Like me, he took things into his own hands, and food and herbs helped him recover.",
         "Cacao has been part of my mom's journey all along. After years of sharing it with her circle in Poland, she decided to make it herself, with the same love cacao has always filled her with.",
       ],
     },
@@ -75,6 +78,10 @@ export const people: {
       id: "bruno",
       name: "Bruno",
       role: "My younger brother, a.k.a. Big Boss",
+      photo: {
+        src: "/assets/photos/people/bruno.jpg",
+        alt: "Bruno smiling at a table in front of two giant pastries",
+      },
       monogram: "B",
       body: [
         "Bruno is my younger brother, the one I call \u201cBig Boss\u201d in some of my Instagram videos. He's 17, with typical teenage priorities, but he has made big shifts in his life that brought him into our family business.",
