@@ -127,28 +127,26 @@ export default function MeetThePeople() {
       ))}
 
       {/* Bottom banner: the whole team under a cacao tree, slogan only.
-          The photo is portrait, so it is cropped to a wide band around the
-          faces (object-position) and darkened enough to carry the type. */}
-      <section className="relative isolate flex min-h-[70svh] items-start overflow-hidden lg:min-h-[80svh]">
-        <Image
-          src={people.closing.image.src}
-          alt={people.closing.image.alt}
-          fill
-          sizes="100vw"
-          className="-z-10 object-cover object-[50%_48%] lg:object-[50%_36%]"
-        />
-        <div
-          aria-hidden="true"
-          className="from-deep-cacao-night/85 via-deep-cacao-night/20 absolute inset-0 -z-10 bg-gradient-to-b to-transparent"
-        />
-        <div className="w-full px-[var(--gutter)] pt-[var(--space-section)] text-center">
-          <Reveal index={0}>
-            <p className="font-display text-h2 tracking-h2 leading-h2 text-warm-ivory mx-auto max-w-[22ch]">
-              {people.closing.slogan}
-            </p>
-          </Reveal>
-        </div>
-      </section>
+          Karolina asked for the photo uncropped, so it keeps its own portrait
+          shape: full width on phones, and capped to the screen height on
+          larger screens (a full-width portrait would be ~2,400px tall). */}
+      <Section tone="dark">
+        <Reveal index={0}>
+          <p className="font-display text-h2 tracking-h2 leading-h2 text-warm-ivory mx-auto max-w-[22ch] text-center">
+            {people.closing.slogan}
+          </p>
+        </Reveal>
+        <Reveal index={1}>
+          <Image
+            src={people.closing.image.src}
+            alt={people.closing.image.alt}
+            width={1179}
+            height={1963}
+            sizes="(max-width: 1024px) 100vw, 54svh"
+            className="border-gilded-gold/45 mx-auto mt-[var(--space-block)] h-auto w-full border lg:h-[90svh] lg:w-auto"
+          />
+        </Reveal>
+      </Section>
     </>
   );
 }
