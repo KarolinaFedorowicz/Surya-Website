@@ -541,7 +541,7 @@ export default function ProductPurchase({
 
             {/* Trust line: the reassurance a buyer looks for right before
                 paying. Shipping only for US shoppers (see usOffer); "Free US
-                shipping" drops off by itself after Dec 27. */}
+                shipping" drops off by itself after Dec 31. */}
             <ul className="text-caption mt-4 flex max-w-[26rem] flex-wrap gap-x-4 gap-y-1 opacity-75">
               {trustLine(usOffer || usShippingDiscount).map(
                 (item) => (

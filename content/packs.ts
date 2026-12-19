@@ -4,12 +4,12 @@
 // the 500g bag (US market, one-time purchases, no end date):
 //   "3-bag pack: 3 bags for $165"     $10 off each bag at 3+ bags
 //   "Ceremony pack: 5 bags for $250"  $15 off each bag at 5+ bags
-// plus the Christmas Gift Deal ($7 off each at 2+, ends Dec 27).
+// plus the Christmas Gift Deal ($7 off each at 2+, ends Dec 31).
 // They don't combine; Shopify applies whichever saves the shopper most.
 // This file only mirrors those numbers so the page can show the pack price
 // before checkout. Change both together.
 
-import { christmasDealActive } from "./announcement";
+import { christmasDealActive, isNewYearOffer } from "./announcement";
 
 export type Pack = {
   quantity: number;
@@ -23,7 +23,15 @@ export function packsFor(now: number = Date.now()): Pack[] {
   return [
     { quantity: 1, name: "1 bag", offEachBag: 0 },
     ...(christmasDealActive(now)
-      ? [{ quantity: 2, name: "2 bags · Gift deal", offEachBag: 7 }]
+      ? [
+          {
+            quantity: 2,
+            name: isNewYearOffer(now)
+              ? "2 bags · New Year deal"
+              : "2 bags · Gift deal",
+            offEachBag: 7,
+          },
+        ]
       : []),
     {
       quantity: 3,
