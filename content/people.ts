@@ -42,7 +42,7 @@ export const people: {
       role: "Founder",
       photo: {
         src: "/assets/photos/people/karolina.jpg",
-        alt: "Karolina in a white dress on the beach at dusk, holding a cup of cacao",
+        alt: "Karolina laughing on a sunny beach, holding up a bag of Surya Ceremonial Cacao",
       },
       monogram: "K",
       body: [
