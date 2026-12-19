@@ -11,6 +11,5 @@ export const shop: {
   intro: string;
 } = {
   headline: "Choose your size.",
-  intro:
-    "One cacao in a 500g bag, sourced from our partners in the Pimentel region of the Dominican Republic. However often you sit with it, it's the same cacao in every bag.",
+  intro: "One cacao in a 500g bag, sourced from our partners in the Pimentel region of the Dominican Republic. However often you sit with it, it's the same cacao in every bag.",
 };

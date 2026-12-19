@@ -13,15 +13,12 @@ export const subscribeUpsell: {
   headline: "Subscribe & Save",
   monthly: {
     label: "Deliver every month",
-    description:
-      "Subscribe for monthly deliveries and save 15% on every order.",
+    description: "Subscribe for monthly deliveries and save 15% on every order.",
   },
   everyThreeMonths: {
     label: "Deliver every 3 months",
-    description:
-      "Subscribe for delivery every 3 months and save 10% on every order.",
+    description: "Subscribe for delivery every 3 months and save 10% on every order.",
   },
   continueLabel: "No thanks, one-time purchase",
-  notConfiguredMessage:
-    "Subscriptions aren't set up yet — one-time purchase only for now.",
+  notConfiguredMessage: "Subscriptions aren't set up yet — one-time purchase only for now.",
 };
