@@ -37,7 +37,7 @@ export const reviews: {
 export function trustLine(usShopper: boolean): string[] {
   const us = usShopper
     ? [
-        // Free US shipping ends with the Christmas deal (after Dec 27).
+        // Free US shipping ends with the Christmas deal (after Dec 31).
         ...(christmasDealActive() ? ["Free US shipping"] : []),
         "Ships in 2–3 days from Florida",
       ]

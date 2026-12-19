@@ -45,11 +45,11 @@ export const faq: {
     },
     {
       // Confirmed by Karolina (Dec 15): free US shipping ends with the
-      // Christmas deal on Dec 27; after that US orders pay the carrier rate
+      // deal on Dec 31 (extended from Dec 27 on Dec 18); after that US orders pay the carrier rate
       // at 30% off. Remove the first sentence's date once it has passed.
       question: "How fast does it ship, and what does it cost?",
       answer:
-        "Orders ship within 2–3 days from our US warehouse in Florida. US shipping is free through December 27. After that, you pay the carrier's rate with 30% off, shown at checkout.",
+        "Orders ship within 2–3 days from our US warehouse in Florida. US shipping is free through December 31. After that, you pay the carrier's rate with 30% off, shown at checkout.",
     },
     {
       question: "How should I store it?",

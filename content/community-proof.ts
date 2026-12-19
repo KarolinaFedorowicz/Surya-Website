@@ -40,19 +40,19 @@ export const communityProof: {
       src: "/assets/testimonials/04-so-relaxing.jpg",
       width: 1109,
       height: 450,
-      alt: "Customer message: \"Good morning Karolina. I wanted to thank you again for this delicious ceremonial cacao! I absolutely loved the notes, and I find it so relaxing.\"",
+      alt: 'Customer message: "Good morning Karolina. I wanted to thank you again for this delicious ceremonial cacao! I absolutely loved the notes, and I find it so relaxing."',
     },
     {
       src: "/assets/testimonials/05-fred-review.jpg",
       width: 1070,
       height: 644,
-      alt: "Review from Fred: \"The taste and smoothness is amazing! The best ceremonial cacao I have ever tried and it's not bitter or tart!\" with a photo of the 500g Surya pouch",
+      alt: 'Review from Fred: "The taste and smoothness is amazing! The best ceremonial cacao I have ever tried and it\'s not bitter or tart!" with a photo of the 500g Surya pouch',
     },
     {
       src: "/assets/testimonials/02-afternoon-cup.jpg",
       width: 1093,
       height: 1383,
-      alt: "Customer photo of two mugs of cacao clinking on a balcony: \"Our afternoon cup\"",
+      alt: 'Customer photo of two mugs of cacao clinking on a balcony: "Our afternoon cup"',
     },
     {
       src: "/assets/testimonials/03-cups-at-home.jpg",
