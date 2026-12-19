@@ -4,7 +4,6 @@ import type { Person } from "@content/people";
 import Section from "@/components/layout/Section";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Divider from "@/components/ui/Divider";
-import Button from "@/components/ui/Button";
 import Reveal from "@/components/ui/Reveal";
 
 /**
@@ -127,20 +126,29 @@ export default function MeetThePeople() {
         </Section>
       ))}
 
-      <Section tone="dark">
-        <Reveal index={0}>
-          <p className="font-display text-h3 text-warm-ivory max-w-[28ch]">
-            {people.closing.text}
-          </p>
-        </Reveal>
-        <Reveal index={1}>
-          <div className="mt-[var(--space-block)]">
-            <Button href={people.closing.cta.href} onDark>
-              {people.closing.cta.label}
-            </Button>
-          </div>
-        </Reveal>
-      </Section>
+      {/* Bottom banner: the whole team under a cacao tree, slogan only.
+          The photo is portrait, so it is cropped to a wide band around the
+          faces (object-position) and darkened enough to carry the type. */}
+      <section className="relative isolate flex min-h-[70svh] items-start overflow-hidden lg:min-h-[80svh]">
+        <Image
+          src={people.closing.image.src}
+          alt={people.closing.image.alt}
+          fill
+          sizes="100vw"
+          className="-z-10 object-cover object-[50%_48%] lg:object-[50%_36%]"
+        />
+        <div
+          aria-hidden="true"
+          className="from-deep-cacao-night/85 via-deep-cacao-night/20 absolute inset-0 -z-10 bg-gradient-to-b to-transparent"
+        />
+        <div className="w-full px-[var(--gutter)] pt-[var(--space-section)] text-center">
+          <Reveal index={0}>
+            <p className="font-display text-h2 tracking-h2 leading-h2 text-warm-ivory mx-auto max-w-[22ch]">
+              {people.closing.slogan}
+            </p>
+          </Reveal>
+        </div>
+      </section>
     </>
   );
 }

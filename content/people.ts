@@ -6,8 +6,8 @@
 // PHOTOS: portraits live in public/assets/photos/people/, cropped to 4:5.
 // A person without `photo` gets a monogram plate instead of an empty frame.
 //
-// PENDING: a person with `pending: true` is not rendered. The farm partners
-// are waiting on their own words, so they stay hidden until their bios arrive.
+// PENDING: a person with `pending: true` is not rendered (e.g. a bio still
+// being written).
 
 export type Person = {
   /** Anchor id on the page, e.g. /meet-the-people#karolina. */
@@ -28,7 +28,8 @@ export const people: {
   pageTitle: string;
   intro: string;
   people: Person[];
-  closing: { text: string; cta: { label: string; href: string } };
+  /** Full-width photo banner at the bottom, carrying only the slogan. */
+  closing: { slogan: string; image: { src: string; alt: string } };
 } = {
   pageTitle: "Meet the people who make your cacao",
   intro:
@@ -59,18 +60,18 @@ export const people: {
       },
     },
     {
-      id: "violetta-and-david",
-      name: "Violetta & David",
+      id: "violetta-and-dawid",
+      name: "Violetta & Dawid",
       role: "My mom and her husband",
       photo: {
         src: "/assets/photos/people/violetta-and-david.jpg",
-        alt: "David and Violetta smiling together in a selfie",
+        alt: "Dawid and Violetta smiling together in a selfie",
       },
       monogram: "V & D",
       body: [
-        "Violetta is my mom, and David is her husband. A couple of years ago they moved from Poland to the Dominican Republic, after falling in love with the island's magical energy and natural beauty.",
-        "My mom is an absolute force. Born and raised in Uzbekistan, she built a life in Poland and has now settled in the Dominican Republic. She has spent decades practicing being closer to the source, and that's how she and David met: on a spiritual journey in India.",
-        "David practices holistic health. He caught Lyme disease back in Poland, and years of antibiotic therapies left him with more damage than benefit. Like me, he took things into his own hands, and food and herbs helped him recover.",
+        "Violetta is my mom, and Dawid is her husband. A couple of years ago they moved from Poland to the Dominican Republic, after falling in love with the island's magical energy and natural beauty.",
+        "My mom is an absolute force. Born and raised in Uzbekistan, she built a life in Poland and has now settled in the Dominican Republic. She has spent decades practicing being closer to the source, and that's how she and Dawid met: on a spiritual journey in India.",
+        "Dawid practices holistic health. He caught Lyme disease back in Poland, and years of antibiotic therapies left him with more damage than benefit. Like me, he took things into his own hands, and food and herbs helped him recover.",
         "Cacao has been part of my mom's journey all along. After years of sharing it with her circle in Poland, she decided to make it herself, with the same love cacao has always filled her with.",
       ],
     },
@@ -90,25 +91,27 @@ export const people: {
       ],
     },
     {
-      id: "alberto",
-      name: "Alberto & family",
-      role: "Our cacao partners in the Dominican Republic",
-      monogram: "A",
-      body: [],
-      pending: true,
-    },
-    {
-      id: "gualberto",
-      name: "Gualberto",
-      role: "Our cacao partner in the Dominican Republic",
-      monogram: "G",
-      body: [],
-      pending: true,
+      id: "adriano-and-gualberto",
+      name: "Adriano & Gualberto",
+      role: "Our cacao partners in Pimentel, Dominican Republic",
+      photo: {
+        src: "/assets/photos/people/adriano-and-gualberto.jpg",
+        alt: "Adriano and Gualberto standing under a cacao tree",
+      },
+      monogram: "A & G",
+      body: [
+        "Adriano and Gualberto have worked with cacao for decades, and their families have been part of the craft for generations. Together, they started a local collaboration with cacao farmers in Pimentel, Dominican Republic.",
+        "Their standard is simple: top-quality cacao is never rushed. They keep a generous percentage of cacao butter, and they bring the local community into every step, so the work gives back to the people around them and the cacao becomes a true product of love.",
+        "Every step is done by local hands. Communities of local farmers and groups of women oversee the hand-picking of the cacao pods, the peeling of the beans, and the making of the paste.",
+      ],
     },
   ],
 
   closing: {
-    text: "Every bag is made by these hands, and shared with yours.",
-    cta: { label: "Shop Cacao", href: "/shop" },
+    slogan: "Love your Love. Your morning cup is your ceremony.",
+    image: {
+      src: "/assets/photos/people/team-under-cacao-tree.jpg",
+      alt: "The Surya family and cacao partners waving under a cacao tree in Pimentel",
+    },
   },
 };
