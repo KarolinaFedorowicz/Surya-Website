@@ -16,6 +16,7 @@ export const navigation: {
     { label: "Home", href: "/" },
     { label: "Our Ritual", href: "/#our-ritual" },
     { label: "About Us", href: "/#about-us" },
+    { label: "Meet the People", href: "/meet-the-people" },
     { label: "Shop", href: "/shop" },
     { label: "Retreats", href: "/retreats" },
     { label: "Contact", href: "/contact" },

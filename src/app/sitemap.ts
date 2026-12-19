@@ -7,6 +7,7 @@ import { SITE_URL } from "@/lib/site";
 const PAGES: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
   { path: "/shop", priority: 0.9 },
+  { path: "/meet-the-people", priority: 0.6 },
   { path: "/retreats", priority: 0.5 },
   { path: "/contact", priority: 0.3 },
   { path: "/shipping", priority: 0.2 },
