@@ -62,8 +62,8 @@ export default function Nav() {
   return (
     <>
       {/* Desktop */}
-      <div className="hidden items-center gap-8 lg:flex">
-        <ul className="flex items-center gap-7">
+      <div className="hidden items-center gap-6 xl:flex xl:gap-8">
+        <ul className="flex items-center gap-5 2xl:gap-7">
           {navigation.links.map((link) => (
             <li key={link.label}>
               <Link
@@ -87,7 +87,7 @@ export default function Nav() {
 
       {/* Mobile: always-visible cart icon with live count, then the menu
           trigger. */}
-      <div className="flex items-center gap-4 lg:hidden">
+      <div className="flex items-center gap-4 xl:hidden">
         <CartButton variant="icon" />
         <button
           type="button"
@@ -105,7 +105,7 @@ export default function Nav() {
       <div
         id="mobile-nav"
         hidden={!open}
-        className="bg-deep-cacao-night text-sand-paper fixed inset-0 z-50 flex flex-col justify-center px-[var(--gutter)] lg:hidden"
+        className="bg-deep-cacao-night text-sand-paper fixed inset-0 z-50 flex flex-col justify-center px-[var(--gutter)] xl:hidden"
       >
         <button
           type="button"
