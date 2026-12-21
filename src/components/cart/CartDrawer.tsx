@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useCart } from "./CartProvider";
 import { formatMoney } from "@/lib/money";
+import { isMiddleEast } from "@/lib/country";
 import { christmasDealActive } from "@content/announcement";
 import { cartReviews } from "@content/cart-reviews";
 import { buttonBase, buttonSize, buttonSkin } from "@/components/ui/buttonStyles";
@@ -283,6 +284,8 @@ export default function CartDrawer() {
                 "Shipping to Canada: $5 when you buy 2 bags or more, otherwise carrier rate. Tax at checkout."
               ) : (cart.countryCode ?? "US") === "US" ? (
                 `${cart.originalSubtotal ? "Pack price applied. " : "3 bags for $165, 5 for $250. "}US shipping: carrier rate, 30% off at checkout. Tax and subscription discounts are applied there too.`
+              ) : isMiddleEast(cart.countryCode) ? (
+                "Shipping: carrier rate, calculated at checkout. Import duties and taxes are not included; you may need to pay them on delivery."
               ) : (
                 "Tax and shipping at checkout. Subscription discounts are applied there too."
               )}
