@@ -24,6 +24,13 @@ export const COUNTRY_COOKIE = "surya_country";
 export const COUNTRY_OVERRIDE_MAX_AGE = 60 * 60 * 24 * 30;
 export const DEFAULT_COUNTRY = "US";
 
+/** The Middle East market: the GCC plus Lebanon. Import duties not included. */
+const MIDDLE_EAST = ["AE", "BH", "KW", "LB", "OM", "QA", "SA"];
+
+export function isMiddleEast(code: string | null | undefined): boolean {
+  return Boolean(code && MIDDLE_EAST.includes(code));
+}
+
 /**
  * Countries with an active Shopify market (Settings > Markets, Dec 2026).
  * Any other country has no price or stock in Shopify, so its carts said
@@ -35,8 +42,8 @@ export const DEFAULT_COUNTRY = "US";
 const SELLABLE_COUNTRIES = new Set([
   "US",
   "CA",
-  "AE",
-  "LB",
+  // Middle East market (ships from Florida, carrier rate paid by the shopper)
+  ...MIDDLE_EAST,
   // Europe market
   "AT",
   "BE",
